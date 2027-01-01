@@ -115,6 +115,8 @@ const inSection = (to: string) => route.path === to || route.path.startsWith(`${
 
 nav {
   display: grid;
+  /* minmax(0, …): a heading's unbroken text must not widen the collapsed rail. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 

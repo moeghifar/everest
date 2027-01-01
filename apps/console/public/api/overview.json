@@ -41,7 +41,7 @@
       "unit": "currency",
       "delta": 12.1,
       "good": "down",
-      "hint": "15 invoices, 8 overdue",
+      "hint": "8 of 15 overdue",
       "spark": [
         84864, 86116, 87186, 88138, 88899, 90374, 91341, 92615, 93636, 95155, 95989, 97663, 98147,
         98686

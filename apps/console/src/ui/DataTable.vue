@@ -205,9 +205,14 @@ th:not([aria-sort]) button :deep(svg) {
   opacity: 0.5;
 }
 
+/* When trailing columns are hidden, the last one still showing takes the edge padding. */
 @container (inline-size < 56rem) {
   .hide-md {
     display: none;
+  }
+
+  :is(th, td):not(:has(~ :not(.hide-md))) {
+    padding-inline-end: var(--space-5);
   }
 }
 
@@ -225,7 +230,7 @@ th:not([aria-sort]) button :deep(svg) {
     padding-inline-start: var(--space-4);
   }
 
-  :is(th, td):last-child {
+  :is(th, td):not(:has(~ :not(.hide-md, .hide-sm))) {
     padding-inline-end: var(--space-4);
   }
 }

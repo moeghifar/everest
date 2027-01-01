@@ -75,6 +75,7 @@ const paymentTone = { succeeded: "success", failed: "danger", refunded: "warning
 
     <StatGrid>
       <Stat
+        compact
         :label="
           data.status === 'paid'
             ? 'Paid in full'
@@ -282,7 +283,8 @@ const paymentTone = { succeeded: "success", failed: "danger", refunded: "warning
 
 .timeline {
   display: grid;
-  padding: 0 var(--space-5) var(--space-5);
+  padding: var(--space-5);
+  border-block-start: 1px solid var(--color-border);
   list-style: none;
 }
 

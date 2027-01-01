@@ -397,7 +397,7 @@ onScopeDispose(() => window.removeEventListener("beforeunload", onUnload));
 
 .line {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 6rem 8rem 7rem auto;
+  grid-template-columns: minmax(0, 1fr) 5rem 7rem 6rem auto;
   align-items: start;
   gap: var(--space-3);
 }
@@ -416,9 +416,9 @@ onScopeDispose(() => window.removeEventListener("beforeunload", onUnload));
   margin-block-start: calc(var(--text-sm) * var(--leading) + var(--space-1));
 }
 
-@container (inline-size < 36rem) {
+@container (inline-size < 32rem) {
   .line {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding-block-end: var(--space-3);
     border-block-end: 1px solid var(--color-border);
   }
@@ -428,13 +428,13 @@ onScopeDispose(() => window.removeEventListener("beforeunload", onUnload));
   }
 
   .amount {
-    grid-column: 1 / 3;
     grid-row: 3;
     justify-content: start;
   }
 
   .remove {
     grid-row: 3;
+    justify-self: end;
   }
 
   :is(.amount, .remove).first {

@@ -193,9 +193,11 @@ ol {
 
 .crumbs li {
   display: flex;
+  flex: none;
   align-items: center;
   min-inline-size: 0;
   color: var(--color-text-muted);
+  white-space: nowrap;
 }
 
 .crumbs li + li::before {
@@ -429,6 +431,11 @@ time {
 
 .links :deep(svg) {
   color: var(--color-text-muted);
+}
+
+/* Only the current page gives way when the bar runs out of room. */
+.crumbs li:last-child {
+  flex: 0 1 auto;
 }
 
 .crumbs a:hover {

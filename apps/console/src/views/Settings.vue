@@ -260,6 +260,7 @@ const alerts = reactive([
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  max-inline-size: none;
   padding-block-end: var(--space-4);
   border-block-end: 1px solid var(--color-border);
 }
@@ -364,6 +365,7 @@ input[class="switch"]:checked::before {
 
 .alerts :is(td, th:not(:first-child)) {
   inline-size: 0;
+  padding-inline-start: 0;
   white-space: nowrap;
 }
 

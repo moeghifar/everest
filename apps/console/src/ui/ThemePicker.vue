@@ -67,6 +67,7 @@ const schemeOptions = [
 legend,
 .legend {
   margin-block-end: var(--space-2);
+  padding: 0;
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -80,6 +81,7 @@ legend,
 label {
   position: relative;
   display: grid;
+  align-content: start;
   gap: calc(var(--space-1) / 2);
   /* Resolved here, outside the swatch: inside it the previewed theme's density would apply. */
   --swatch-size: calc(var(--size-control) * 2.75);

@@ -295,6 +295,11 @@ function bulk(done: string) {
   .pages {
     display: none;
   }
+
+  /* Tighter, so the two page buttons stay on the row in the roomiest theme. */
+  .pager {
+    column-gap: var(--space-2);
+  }
 }
 
 select {

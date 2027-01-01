@@ -326,7 +326,8 @@ onScopeDispose(() => {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding-inline: var(--space-4);
+  /* Results pad by space-2 and their options by space-3: the icons share one edge. */
+  padding-inline: calc(var(--space-2) + var(--space-3)) var(--space-4);
   border-block-end: 1px solid var(--color-border);
   color: var(--color-text-muted);
 }
@@ -339,6 +340,7 @@ input {
   background: none;
   color: var(--color-text);
   font-size: var(--text-base);
+  text-overflow: ellipsis;
 }
 
 input:focus-visible {
@@ -415,7 +417,7 @@ kbd {
 footer {
   display: flex;
   gap: var(--space-4);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) calc(var(--space-2) + var(--space-3));
   border-block-start: 1px solid var(--color-border);
   color: var(--color-text-muted);
   font-size: var(--text-xs);

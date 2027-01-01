@@ -36,6 +36,7 @@ defineProps<{
   min-inline-size: 0;
   padding: var(--space-4) var(--space-5);
   background: var(--color-surface);
+  container-type: inline-size;
 }
 
 .label {
@@ -69,6 +70,13 @@ defineProps<{
   flex: 0 1 calc(var(--space-8) + var(--space-5));
   min-inline-size: var(--space-7);
   block-size: var(--size-control);
+}
+
+/* Too narrow for a figure and a trend side by side: the figure wins. */
+@container (inline-size < 17.5rem) {
+  .spark {
+    display: none;
+  }
 }
 
 .foot {

@@ -123,7 +123,7 @@ ul {
 
 li {
   display: grid;
-  grid-template-columns: auto 1fr auto 3ch;
+  grid-template-columns: auto 1fr auto 4ch;
   align-items: center;
   gap: var(--space-2);
   max-inline-size: none;
