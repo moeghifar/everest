@@ -1,6 +1,6 @@
 # Hardened image for the site (apps/site). Build: docker build -t site .
 # Base images are pinned by digest; bump them deliberately.
-FROM cgr.dev/chainguard/node:latest-dev@sha256:f8dbf15b171ea2c0f61644c96c88495a2156d8a99f3934c6e74354ede6822733 AS builder
+FROM cgr.dev/chainguard/node:latest-dev@sha256:1dabfb70488837d4b6af93409bce6df9940e005de74e4796a174dc8f69f048c9 AS builder
 
 WORKDIR /workdir
 
