@@ -97,11 +97,11 @@ The first `pnpm test:e2e` on a machine needs a browser:
 
 ## The three demos
 
-| Demo               | Where                                   | Shows                                                                                                                                                                                                                                          |
-| ------------------ | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Content site       | `apps/site`: `/`, `/islands`, `/styles` | Static Astro pages. `/islands` hydrates one counter per framework, each with a different `client:` directive, all driven by one store. `/styles` is the styleguide: tokens, type scale, three themes in light and dark                         |
-| Landing page       | `apps/site`: `/company/`                | A full marketing page for a fictional company, "Northing". All copy and numbers come from one data file; four islands (pricing, contact form, work filter, count-up) add behaviour; two of them share a store                                  |
-| Dashboard, "Cairn" | `apps/console`                          | A billing-operations app: shell with sidebar, top bar, command palette and toasts; overview, invoices (list, detail, form), customers, analytics, settings and sign-in views; charts drawn as SVG; request state with loading, error and ready |
+| Demo         | Where                                   | Shows                                                                                                                                                                                                                                          |
+| ------------ | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Content site | `apps/site`: `/`, `/islands`, `/styles` | Static Astro pages. `/islands` hydrates one counter per framework, each with a different `client:` directive, all driven by one store. `/styles` is the styleguide: tokens, type scale, three themes in light and dark                         |
+| Landing page | `apps/site`: `/company/`                | A full marketing page for a fictional company. All copy and numbers come from one data file; four islands (pricing, contact form, work filter, count-up) add behaviour; two of them share a store                                              |
+| Dashboard    | `apps/console`                          | A billing-operations app: shell with sidebar, top bar, command palette and toasts; overview, invoices (list, detail, form), customers, analytics, settings and sign-in views; charts drawn as SVG; request state with loading, error and ready |
 
 There is no backend. The console reads static JSON from `apps/console/public/api`, and the
 landing page's contact form only waits and resolves.
@@ -305,7 +305,7 @@ All four hydrate with `client:visible`. Pricing writes the chosen plan to the en
 
 ## The console: `apps/console`
 
-"Cairn", a client-rendered single-page app for screens that are all interaction: plain Vite, Vue
+A client-rendered single-page app for screens that are all interaction: plain Vite, Vue
 Vapor, Vue Router. No Astro, no server rendering. It imports the same tokens as the site.
 
 ```

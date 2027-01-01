@@ -1,4 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <title>placeholder</title>
-  <path d="M4 4h16v16H4zM4 4l16 16M20 4 4 20" fill="none" stroke="#888" stroke-width="2" />
+  <title>everest</title>
+  <style>
+  path {
+    fill: none;
+    stroke: #b0206a;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  @media (prefers-color-scheme: dark) {
+    path {
+      stroke: #f590b8;
+    }
+  }
+  </style>
+  <path d="M2 20 10 5l4 7 2-3 6 11zM7.5 9.7l2.5 2.3 2.4-2.1" />
 </svg>

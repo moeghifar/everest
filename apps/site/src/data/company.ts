@@ -77,13 +77,13 @@ export interface Office {
 }
 
 export const company = {
-  name: "Northing",
-  legalName: "Northing Terrain AG",
+  name: "everest",
+  legalName: "everest Terrain AG",
   tagline: "Terrain survey and monitoring for steep ground",
   description:
-    "Northing surveys and monitors steep terrain for hydropower, ropeway and mountain-road builders: airborne LiDAR, ground control and slope monitoring, accurate to three centimetres.",
-  url: "https://northing.example/company/",
-  email: "hello@northing.example",
+    "everest surveys and monitors steep terrain for hydropower, ropeway and mountain-road builders: airborne LiDAR, ground control and slope monitoring, accurate to three centimetres.",
+  url: "https://everest.example/company/",
+  email: "hello@everest.example",
   phone: "+41 81 555 01 42",
   founded: 2014,
   currency: "EUR",
@@ -101,7 +101,7 @@ export const company = {
   hero: {
     // One entry per line of the headline, so the breaks are the writer's, not the browser's.
     title: ["Know the ground", "before you build", "on it."],
-    lede: "Northing surveys and monitors steep terrain for the people who put penstocks, ropeway towers and roads on it. We fly it, walk it, model it to three centimetres, and keep watching after the concrete is poured.",
+    lede: "everest surveys and monitors steep terrain for the people who put penstocks, ropeway towers and roads on it. We fly it, walk it, model it to three centimetres, and keep watching after the concrete is poured.",
     primary: { href: "#contact", label: "Request a survey" },
     secondary: { href: "#work", label: "See selected work" },
     // The legend of the map behind the headline.
@@ -394,7 +394,7 @@ export const company = {
     items: [
       {
         quote:
-          "Northing told us our preferred penstock line crossed a slope that was moving. Nobody enjoys that meeting. It saved us a year.",
+          "everest told us our preferred penstock line crossed a slope that was moving. Nobody enjoys that meeting. It saved us a year.",
         name: "Kari Nyland",
         role: "Project director, Hallingkraft",
       },
@@ -514,7 +514,7 @@ export const company = {
   },
 
   footer: {
-    line: "Fictional company, real template. Northing exists to show what the everest landing page can do.",
+    line: "Fictional company, real template. This page shows what the everest landing page can do.",
     columns: [
       {
         title: "Company",
