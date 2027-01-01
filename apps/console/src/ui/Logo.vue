@@ -4,9 +4,11 @@ defineProps<{ markOnly?: boolean }>();
 
 <template>
   <span class="logo">
-    <!-- Placeholder: replace with the real logo. -->
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 4l16 16M20 4 4 20" /></svg>
-    <span :class="{ 'visually-hidden': markOnly }">Cairn</span>
+    <!-- everest: a peak with its snow line. -->
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 20 10 5l4 7 2-3 6 11zM7.5 9.7l2.5 2.3 2.4-2.1" />
+    </svg>
+    <span :class="{ 'visually-hidden': markOnly }">everest</span>
   </span>
 </template>
 

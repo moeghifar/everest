@@ -75,6 +75,6 @@ export const router = createRouter({
 // A client-side navigation is silent to assistive tech: name the page, then move focus to it.
 router.afterEach((to, from) => {
   const id = typeof to.params.id === "string" ? `${to.params.id} · ` : "";
-  document.title = `${id}${to.meta.title} · Cairn`;
+  document.title = `${id}${to.meta.title} · everest`;
   if (from.matched.length && to.path !== from.path) document.querySelector("main")?.focus();
 });

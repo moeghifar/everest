@@ -25,7 +25,7 @@ function signIn(event: Event) {
     <main>
       <Logo />
       <div class="intro">
-        <h1>Sign in to Cairn</h1>
+        <h1>Sign in to everest</h1>
         <p>Billing operations for Halden Labs.</p>
       </div>
       <form novalidate @submit.prevent="signIn">
@@ -57,7 +57,7 @@ function signIn(event: Event) {
           <label class="remember"
             ><input type="checkbox" name="remember" checked> Keep me signed in</label
           >
-          <a href="mailto:support@cairn.example">Forgot password?</a>
+          <a href="mailto:support@everest.example">Forgot password?</a>
         </div>
         <Button type="submit" variant="primary">Sign in</Button>
       </form>

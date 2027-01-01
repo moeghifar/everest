@@ -89,7 +89,7 @@ const alerts = reactive([
 <template>
   <PageHeader
     title="Settings"
-    description="Your profile, how Cairn looks, and what it tells you about."
+    description="Your profile, how everest looks, and what it tells you about."
   />
 
   <Tabs v-model="tab" label="Settings sections" :tabs="tabs">

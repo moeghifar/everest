@@ -37,7 +37,7 @@ const inSection = (to: string) => route.path === to || route.path.startsWith(`${
   <aside class="sidebar" :data-collapsed="collapsed ? '' : undefined">
     <div class="inner">
       <div class="brand">
-        <RouterLink to="/" class="home" aria-label="Cairn, overview"
+        <RouterLink to="/" class="home" aria-label="everest, overview"
           ><Logo :mark-only="collapsed" /></RouterLink
         >
         <Button
