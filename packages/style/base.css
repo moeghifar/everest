@@ -82,6 +82,7 @@
     padding: 0.1em 0.35em;
     border-radius: var(--radius-sm);
     background: var(--color-surface-raised);
+    white-space: nowrap;
   }
 
   pre {
@@ -97,6 +98,10 @@
 
   details {
     border-block-end: 1px solid var(--color-border);
+
+    &:last-child {
+      border-block-end: 0;
+    }
 
     & > :not(summary) {
       padding-block-end: var(--space-4);

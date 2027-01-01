@@ -100,6 +100,11 @@
     --z-sticky: 10;
     --z-drawer: 20;
     --z-toast: 30;
+
+    /* A filled control under the pointer. */
+    --color-accent-hover: color-mix(in oklch, var(--color-accent) 86%, var(--color-text));
+    /* The smallest comfortable touch target. Not scaled by density. */
+    --size-control-lg: 2.75rem;
   }
 
   /* Scheme: follows the OS unless data-scheme pins it. Works on any subtree. */

@@ -1,4 +1,11 @@
 /* Layout primitives. They arrange children and own no colour. */
+
+/* --gap belongs to the element it is set on; a nested stack or cluster falls back to its default. */
+@property --gap {
+  syntax: "*";
+  inherits: false;
+}
+
 @layer layout {
   /* Page gutter and max width. Also the container that children query. */
   .wrap {
