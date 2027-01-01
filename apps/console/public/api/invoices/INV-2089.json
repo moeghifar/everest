@@ -1,0 +1,61 @@
+{
+  "id": "INV-2089",
+  "customerId": "cus_1bb19",
+  "customer": "Anvil Works",
+  "email": "billing@anvilworks.de",
+  "plan": "Starter",
+  "status": "open",
+  "amount": 3286.8,
+  "currency": "USD",
+  "issued": "2026-12-26",
+  "due": "2027-01-09",
+  "paidAt": null,
+  "method": "Amex ending 1007",
+  "lines": [
+    {
+      "description": "Starter plan, workspace",
+      "qty": 1,
+      "unit": 49
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    },
+    {
+      "description": "Onboarding workshop",
+      "qty": 2,
+      "unit": 1200
+    }
+  ],
+  "subtotal": 2739,
+  "tax": 547.8,
+  "taxRate": 0.2,
+  "total": 3286.8,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "73 Quay Side, DE",
+  "owner": "Tomas Reyes",
+  "seats": 3,
+  "timeline": [
+    {
+      "at": "2026-12-27T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-12-26T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@anvilworks.de."
+    },
+    {
+      "at": "2026-12-26T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Starter subscription by Tomas Reyes."
+    }
+  ],
+  "payments": []
+}

@@ -1,0 +1,65 @@
+{
+  "id": "INV-2038",
+  "customerId": "cus_18816",
+  "customer": "Tessera Labs",
+  "email": "billing@tessera.ai",
+  "plan": "Team",
+  "status": "paid",
+  "amount": 522,
+  "currency": "USD",
+  "issued": "2026-09-20",
+  "due": "2026-10-04",
+  "paidAt": "2026-09-21",
+  "method": "Mastercard ending 5510",
+  "lines": [
+    {
+      "description": "Team plan, 29 seats",
+      "qty": 29,
+      "unit": 18
+    }
+  ],
+  "subtotal": 522,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 522,
+  "po": "PO-99710",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "171 Mill Lane, US",
+  "owner": "Maren Solvik",
+  "seats": 29,
+  "timeline": [
+    {
+      "at": "2026-09-21T08:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Mastercard ending 5510, settled in full."
+    },
+    {
+      "at": "2026-09-21T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-09-20T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@tessera.ai."
+    },
+    {
+      "at": "2026-09-20T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Maren Solvik."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-09-21T08:00Z",
+      "amount": 522,
+      "method": "Mastercard ending 5510",
+      "status": "succeeded",
+      "ref": "pay_7ze9"
+    }
+  ]
+}

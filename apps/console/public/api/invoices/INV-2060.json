@@ -1,0 +1,70 @@
+{
+  "id": "INV-2060",
+  "customerId": "cus_14412",
+  "customer": "Nordlys Travel",
+  "email": "billing@nordlys.no",
+  "plan": "Team",
+  "status": "paid",
+  "amount": 508.8,
+  "currency": "USD",
+  "issued": "2026-10-10",
+  "due": "2026-10-24",
+  "paidAt": "2026-10-17",
+  "method": "Amex ending 1007",
+  "lines": [
+    {
+      "description": "Team plan, 22 seats",
+      "qty": 22,
+      "unit": 18
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 7,
+      "unit": 4
+    }
+  ],
+  "subtotal": 424,
+  "tax": 84.8,
+  "taxRate": 0.2,
+  "total": 508.8,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "28 Mill Lane, NO",
+  "owner": "Maren Solvik",
+  "seats": 22,
+  "timeline": [
+    {
+      "at": "2026-10-17T12:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Amex ending 1007, settled in full."
+    },
+    {
+      "at": "2026-10-11T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-10T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@nordlys.no."
+    },
+    {
+      "at": "2026-10-10T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Maren Solvik."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-17T12:00Z",
+      "amount": 508.8,
+      "method": "Amex ending 1007",
+      "status": "succeeded",
+      "ref": "pay_60ww"
+    }
+  ]
+}

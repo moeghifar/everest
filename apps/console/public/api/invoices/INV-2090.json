@@ -1,0 +1,70 @@
+{
+  "id": "INV-2090",
+  "customerId": "cus_1aa18",
+  "customer": "Moorland Veterinary",
+  "email": "billing@moorlandvets.co.uk",
+  "plan": "Team",
+  "status": "paid",
+  "amount": 386.4,
+  "currency": "USD",
+  "issued": "2026-12-11",
+  "due": "2026-12-25",
+  "paidAt": "2026-12-15",
+  "method": "Visa ending 4242",
+  "lines": [
+    {
+      "description": "Team plan, 15 seats",
+      "qty": 15,
+      "unit": 18
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 13,
+      "unit": 4
+    }
+  ],
+  "subtotal": 322,
+  "tax": 64.4,
+  "taxRate": 0.2,
+  "total": 386.4,
+  "po": "PO-71811",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "181 Station Street, GB",
+  "owner": "Chloe Bertrand",
+  "seats": 15,
+  "timeline": [
+    {
+      "at": "2026-12-15T14:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Visa ending 4242, settled in full."
+    },
+    {
+      "at": "2026-12-12T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-12-11T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@moorlandvets.co.uk."
+    },
+    {
+      "at": "2026-12-11T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Chloe Bertrand."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-12-15T14:00Z",
+      "amount": 386.4,
+      "method": "Visa ending 4242",
+      "status": "succeeded",
+      "ref": "pay_awxz"
+    }
+  ]
+}

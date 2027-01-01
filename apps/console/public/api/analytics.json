@@ -1,0 +1,287 @@
+{
+  "asOf": "2026-12-31",
+  "summary": [
+    {
+      "id": "arr",
+      "label": "Annual run rate",
+      "value": 862224,
+      "unit": "currency",
+      "delta": 38.2,
+      "good": "up",
+      "hint": "year over year"
+    },
+    {
+      "id": "nrr",
+      "label": "Net revenue retention",
+      "value": 112.4,
+      "unit": "percent",
+      "delta": 2.1,
+      "good": "up",
+      "hint": "trailing 12 months"
+    },
+    {
+      "id": "arpa",
+      "label": "Revenue per account",
+      "value": 3593,
+      "unit": "currency",
+      "delta": 3.4,
+      "good": "up",
+      "hint": "monthly average"
+    },
+    {
+      "id": "recovery",
+      "label": "Failed payment recovery",
+      "value": 71.5,
+      "unit": "percent",
+      "delta": -1.2,
+      "good": "up",
+      "hint": "after dunning"
+    }
+  ],
+  "movements": [
+    {
+      "label": "Jan",
+      "new": 5172,
+      "expansion": 2942,
+      "contraction": -1150,
+      "churn": -1847
+    },
+    {
+      "label": "Feb",
+      "new": 3147,
+      "expansion": 1842,
+      "contraction": -1119,
+      "churn": -849
+    },
+    {
+      "label": "Mar",
+      "new": 4051,
+      "expansion": 1702,
+      "contraction": -586,
+      "churn": -1272
+    },
+    {
+      "label": "Apr",
+      "new": 3337,
+      "expansion": 2228,
+      "contraction": -261,
+      "churn": -1271
+    },
+    {
+      "label": "May",
+      "new": 5158,
+      "expansion": 1718,
+      "contraction": -1195,
+      "churn": -596
+    },
+    {
+      "label": "Jun",
+      "new": 4618,
+      "expansion": 2093,
+      "contraction": -706,
+      "churn": -1313
+    },
+    {
+      "label": "Jul",
+      "new": 5746,
+      "expansion": 2766,
+      "contraction": -745,
+      "churn": -1644
+    },
+    {
+      "label": "Aug",
+      "new": 6009,
+      "expansion": 3260,
+      "contraction": -1095,
+      "churn": -649
+    },
+    {
+      "label": "Sep",
+      "new": 4431,
+      "expansion": 3276,
+      "contraction": -685,
+      "churn": -1145
+    },
+    {
+      "label": "Oct",
+      "new": 4824,
+      "expansion": 2949,
+      "contraction": -660,
+      "churn": -1908
+    },
+    {
+      "label": "Nov",
+      "new": 3364,
+      "expansion": 2721,
+      "contraction": -826,
+      "churn": -1739
+    },
+    {
+      "label": "Dec",
+      "new": 3594,
+      "expansion": 3081,
+      "contraction": -587,
+      "churn": -1079
+    }
+  ],
+  "retention": [
+    {
+      "label": "Jan",
+      "nrr": 106.3,
+      "grr": 91.4
+    },
+    {
+      "label": "Feb",
+      "nrr": 106.5,
+      "grr": 92
+    },
+    {
+      "label": "Mar",
+      "nrr": 106.5,
+      "grr": 92.2
+    },
+    {
+      "label": "Apr",
+      "nrr": 108.5,
+      "grr": 92.2
+    },
+    {
+      "label": "May",
+      "nrr": 107.4,
+      "grr": 93
+    },
+    {
+      "label": "Jun",
+      "nrr": 108.2,
+      "grr": 92.5
+    },
+    {
+      "label": "Jul",
+      "nrr": 109.4,
+      "grr": 94.1
+    },
+    {
+      "label": "Aug",
+      "nrr": 110.1,
+      "grr": 93.5
+    },
+    {
+      "label": "Sep",
+      "nrr": 109.8,
+      "grr": 93.7
+    },
+    {
+      "label": "Oct",
+      "nrr": 112.2,
+      "grr": 95
+    },
+    {
+      "label": "Nov",
+      "nrr": 112.1,
+      "grr": 94.3
+    },
+    {
+      "label": "Dec",
+      "nrr": 113.7,
+      "grr": 95
+    }
+  ],
+  "regions": [
+    {
+      "label": "North America",
+      "value": 33052
+    },
+    {
+      "label": "United Kingdom and Ireland",
+      "value": 15807
+    },
+    {
+      "label": "Continental Europe",
+      "value": 13652
+    },
+    {
+      "label": "Nordics",
+      "value": 5030
+    },
+    {
+      "label": "Asia Pacific",
+      "value": 4311
+    }
+  ],
+  "plans": [
+    {
+      "label": "Enterprise",
+      "value": 53190,
+      "customers": 4
+    },
+    {
+      "label": "Business",
+      "value": 15936,
+      "customers": 7
+    },
+    {
+      "label": "Team",
+      "value": 2628,
+      "customers": 7
+    },
+    {
+      "label": "Starter",
+      "value": 98,
+      "customers": 2
+    }
+  ],
+  "failures": [
+    {
+      "label": "Insufficient funds",
+      "value": 38
+    },
+    {
+      "label": "Card expired",
+      "value": 27
+    },
+    {
+      "label": "Bank declined",
+      "value": 19
+    },
+    {
+      "label": "Authentication required",
+      "value": 11
+    },
+    {
+      "label": "Other",
+      "value": 6
+    }
+  ],
+  "cohorts": [
+    {
+      "label": "Jul 2026",
+      "size": 9,
+      "retention": [100, 96, 90, 85, 81, 79]
+    },
+    {
+      "label": "Aug 2026",
+      "size": 8,
+      "retention": [100, 97, 95, 94, 88]
+    },
+    {
+      "label": "Sep 2026",
+      "size": 5,
+      "retention": [100, 95, 93, 88]
+    },
+    {
+      "label": "Oct 2026",
+      "size": 8,
+      "retention": [100, 99, 98]
+    },
+    {
+      "label": "Nov 2026",
+      "size": 9,
+      "retention": [100, 96]
+    },
+    {
+      "label": "Dec 2026",
+      "size": 5,
+      "retention": [100]
+    }
+  ]
+}

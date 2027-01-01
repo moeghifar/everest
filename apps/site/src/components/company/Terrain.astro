@@ -1,0 +1,95 @@
+---
+// A generated contour map. Decorative: everything it shows is also in the text.
+import type { Point } from "../../data/company";
+import { terrain, through } from "./terrain";
+
+interface Props {
+  seed: number;
+  width?: number;
+  height?: number;
+  cols?: number;
+  levels?: number;
+  summit?: Point;
+  /** A line drawn over the map in the accent colour, with a dot at each point. */
+  route?: Point[];
+  /** Draw the map line by line when the page loads. */
+  draw?: boolean;
+}
+
+const { seed, width = 800, height = 500, cols, levels, summit, route, draw } = Astro.props;
+const map = terrain({ seed, width, height, cols, levels, summit });
+const stations = (route ?? []).map(([x, y]): [number, number] => [x * width, y * height]);
+---
+
+<svg
+  viewBox={`0 0 ${width} ${height}`}
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  class:list={{ draw }}
+>
+  {map.contours.map((d, i) => (
+    <path {d} class:list={{ index: i % 4 === 3 }} pathLength="1" style={`--i: ${i}`} />
+  ))}
+  {stations.length > 0 && (
+    <g class="route">
+      <path d={through(stations)} pathLength="1" />
+      {stations.map(([cx, cy]) => (
+        <circle {cx} {cy} r="5" />
+      ))}
+    </g>
+  )}
+  {!route && <path class="peak" d={`M${map.summit.x} ${map.summit.y - 9}l9 15h-18z`} />}
+</svg>
+
+<style>
+svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+path {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+
+  &.index {
+    stroke: color-mix(in oklch, var(--color-text-muted) 55%, var(--color-border));
+    stroke-width: 1.5;
+  }
+
+  &.peak {
+    fill: var(--color-accent);
+    stroke: none;
+  }
+}
+
+.route {
+  & path {
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  & circle {
+    fill: var(--color-surface);
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+/* The page's one load animation: the sheet is plotted from the valley up. */
+@media (prefers-reduced-motion: no-preference) {
+  .draw path:not(.peak) {
+    stroke-dasharray: 1;
+    animation: plot 1400ms var(--ease-out) calc(var(--i, 14) * 60ms) backwards;
+  }
+
+  @keyframes plot {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+}
+</style>

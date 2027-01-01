@@ -1,0 +1,70 @@
+{
+  "id": "INV-2058",
+  "customerId": "cus_16614",
+  "customer": "Oakhollow Foods",
+  "email": "billing@oakhollow.com",
+  "plan": "Team",
+  "status": "paid",
+  "amount": 418,
+  "currency": "USD",
+  "issued": "2026-10-20",
+  "due": "2026-11-03",
+  "paidAt": "2026-10-25",
+  "method": "SEPA debit",
+  "lines": [
+    {
+      "description": "Team plan, 21 seats",
+      "qty": 21,
+      "unit": 18
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 10,
+      "unit": 4
+    }
+  ],
+  "subtotal": 418,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 418,
+  "po": "PO-84318",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "156 Cedar Avenue, US",
+  "owner": "Chloe Bertrand",
+  "seats": 21,
+  "timeline": [
+    {
+      "at": "2026-10-25T10:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "SEPA debit, settled in full."
+    },
+    {
+      "at": "2026-10-21T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-20T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@oakhollow.com."
+    },
+    {
+      "at": "2026-10-20T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Chloe Bertrand."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-25T10:00Z",
+      "amount": 418,
+      "method": "SEPA debit",
+      "status": "succeeded",
+      "ref": "pay_iq3s"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "INV-2102",
+  "customerId": "cus_wx5",
+  "customer": "Tallis Freight",
+  "email": "billing@tallisfreight.com",
+  "plan": "Business",
+  "status": "paid",
+  "amount": 3424,
+  "currency": "USD",
+  "issued": "2026-12-12",
+  "due": "2026-12-26",
+  "paidAt": "2026-12-13",
+  "method": "Visa ending 4242",
+  "lines": [
+    {
+      "description": "Business plan, 107 seats",
+      "qty": 107,
+      "unit": 32
+    }
+  ],
+  "subtotal": 3424,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 3424,
+  "po": "PO-22303",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "141 Station Street, US",
+  "owner": "Idris Okafor",
+  "seats": 107,
+  "timeline": [
+    {
+      "at": "2026-12-13T09:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Visa ending 4242, settled in full."
+    },
+    {
+      "at": "2026-12-13T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-12-12T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@tallisfreight.com."
+    },
+    {
+      "at": "2026-12-12T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-12-13T09:00Z",
+      "amount": 3424,
+      "method": "Visa ending 4242",
+      "status": "succeeded",
+      "ref": "pay_57pf"
+    }
+  ]
+}

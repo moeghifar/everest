@@ -1,0 +1,26 @@
+---
+// What every layout puts in <head>, so the docs shell and the landing page
+// share one pre-paint theme script. Extra tags go in the slot.
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content={description}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>{title}</title>
+<script is:inline>
+// Runs before first paint, so a saved theme or scheme never flashes.
+try {
+  for (const key of ["theme", "scheme"]) {
+    const saved = localStorage.getItem(key);
+    if (saved) document.documentElement.dataset[key] = saved;
+  }
+} catch {}
+</script>
+<slot />

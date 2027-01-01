@@ -1,0 +1,78 @@
+{
+  "id": "INV-2047",
+  "customerId": "cus_xy6",
+  "customer": "Quillon Legal",
+  "email": "billing@quillon.law",
+  "plan": "Business",
+  "status": "refunded",
+  "amount": 1728,
+  "currency": "USD",
+  "issued": "2026-10-01",
+  "due": "2026-10-15",
+  "paidAt": "2026-10-05",
+  "method": "ACH transfer",
+  "lines": [
+    {
+      "description": "Business plan, 45 seats",
+      "qty": 45,
+      "unit": 32
+    }
+  ],
+  "subtotal": 1440,
+  "tax": 288,
+  "taxRate": 0.2,
+  "total": 1728,
+  "po": "PO-83198",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "210 Cedar Avenue, GB",
+  "owner": "Chloe Bertrand",
+  "seats": 45,
+  "timeline": [
+    {
+      "at": "2026-10-11T12:00Z",
+      "kind": "refunded",
+      "title": "Refund issued",
+      "detail": "Full refund after a duplicate charge report."
+    },
+    {
+      "at": "2026-10-05T12:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "ACH transfer, settled in full."
+    },
+    {
+      "at": "2026-10-02T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-01T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@quillon.law."
+    },
+    {
+      "at": "2026-10-01T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Chloe Bertrand."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-05T12:00Z",
+      "amount": 1728,
+      "method": "ACH transfer",
+      "status": "succeeded",
+      "ref": "pay_ek3m"
+    },
+    {
+      "at": "2026-10-11T12:00Z",
+      "amount": -1728,
+      "method": "ACH transfer",
+      "status": "refunded",
+      "ref": "re_al7h"
+    }
+  ]
+}

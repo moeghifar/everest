@@ -1,0 +1,71 @@
+{
+  "id": "INV-2075",
+  "customerId": "cus_17715",
+  "customer": "Ballast Insurance",
+  "email": "billing@ballast.insure",
+  "plan": "Team",
+  "status": "overdue",
+  "amount": 583.2,
+  "currency": "USD",
+  "issued": "2026-11-13",
+  "due": "2026-11-27",
+  "paidAt": null,
+  "method": "SEPA debit",
+  "lines": [
+    {
+      "description": "Team plan, 27 seats",
+      "qty": 27,
+      "unit": 18
+    }
+  ],
+  "subtotal": 486,
+  "tax": 97.2,
+  "taxRate": 0.2,
+  "total": 583.2,
+  "po": "PO-34078",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "5 Cedar Avenue, IE",
+  "owner": "Tomas Reyes",
+  "seats": 27,
+  "timeline": [
+    {
+      "at": "2026-11-30T10:00Z",
+      "kind": "reminder",
+      "title": "Reminder sent",
+      "detail": "First dunning email, retry scheduled in 3 days."
+    },
+    {
+      "at": "2026-11-27T10:00Z",
+      "kind": "failed",
+      "title": "Payment failed",
+      "detail": "SEPA debit was declined: insufficient funds."
+    },
+    {
+      "at": "2026-11-14T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-13T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@ballast.insure."
+    },
+    {
+      "at": "2026-11-13T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-11-27T10:00Z",
+      "amount": 583.2,
+      "method": "SEPA debit",
+      "status": "failed",
+      "ref": "pay_h2yp"
+    }
+  ]
+}

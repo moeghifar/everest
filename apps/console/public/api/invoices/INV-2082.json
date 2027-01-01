@@ -1,0 +1,71 @@
+{
+  "id": "INV-2082",
+  "customerId": "cus_wx5",
+  "customer": "Tallis Freight",
+  "email": "billing@tallisfreight.com",
+  "plan": "Business",
+  "status": "overdue",
+  "amount": 3424,
+  "currency": "USD",
+  "issued": "2026-11-27",
+  "due": "2026-12-11",
+  "paidAt": null,
+  "method": "ACH transfer",
+  "lines": [
+    {
+      "description": "Business plan, 107 seats",
+      "qty": 107,
+      "unit": 32
+    }
+  ],
+  "subtotal": 3424,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 3424,
+  "po": "PO-27418",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "60 Linden Way, US",
+  "owner": "Idris Okafor",
+  "seats": 107,
+  "timeline": [
+    {
+      "at": "2026-12-14T10:00Z",
+      "kind": "reminder",
+      "title": "Reminder sent",
+      "detail": "First dunning email, retry scheduled in 3 days."
+    },
+    {
+      "at": "2026-12-11T10:00Z",
+      "kind": "failed",
+      "title": "Payment failed",
+      "detail": "ACH transfer was declined: insufficient funds."
+    },
+    {
+      "at": "2026-11-28T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-27T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@tallisfreight.com."
+    },
+    {
+      "at": "2026-11-27T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-12-11T10:00Z",
+      "amount": 3424,
+      "method": "ACH transfer",
+      "status": "failed",
+      "ref": "pay_ddgl"
+    }
+  ]
+}

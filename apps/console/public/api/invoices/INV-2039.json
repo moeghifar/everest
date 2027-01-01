@@ -1,0 +1,65 @@
+{
+  "id": "INV-2039",
+  "customerId": "cus_17715",
+  "customer": "Ballast Insurance",
+  "email": "billing@ballast.insure",
+  "plan": "Team",
+  "status": "paid",
+  "amount": 583.2,
+  "currency": "USD",
+  "issued": "2026-09-08",
+  "due": "2026-09-22",
+  "paidAt": "2026-09-08",
+  "method": "Wire transfer",
+  "lines": [
+    {
+      "description": "Team plan, 27 seats",
+      "qty": 27,
+      "unit": 18
+    }
+  ],
+  "subtotal": 486,
+  "tax": 97.2,
+  "taxRate": 0.2,
+  "total": 583.2,
+  "po": "PO-73743",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "218 Mill Lane, IE",
+  "owner": "Tomas Reyes",
+  "seats": 27,
+  "timeline": [
+    {
+      "at": "2026-09-08T13:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Wire transfer, settled in full."
+    },
+    {
+      "at": "2026-09-09T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-09-08T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@ballast.insure."
+    },
+    {
+      "at": "2026-09-08T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-09-08T13:00Z",
+      "amount": 583.2,
+      "method": "Wire transfer",
+      "status": "succeeded",
+      "ref": "pay_2wt9"
+    }
+  ]
+}

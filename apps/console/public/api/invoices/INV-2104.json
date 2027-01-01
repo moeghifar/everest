@@ -1,0 +1,61 @@
+{
+  "id": "INV-2104",
+  "customerId": "cus_uv3",
+  "customer": "Kestrel Robotics",
+  "email": "billing@kestrel.dev",
+  "plan": "Enterprise",
+  "status": "open",
+  "amount": 6844,
+  "currency": "USD",
+  "issued": "2026-12-30",
+  "due": "2027-01-29",
+  "paidAt": null,
+  "method": "ACH transfer",
+  "lines": [
+    {
+      "description": "Enterprise plan, 121 seats",
+      "qty": 121,
+      "unit": 54
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 5,
+      "unit": 4
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    }
+  ],
+  "subtotal": 6844,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 6844,
+  "po": "PO-88188",
+  "notes": "Net 30. Thank you for renewing with us.",
+  "address": "149 Cedar Avenue, US",
+  "owner": "Tomas Reyes",
+  "seats": 121,
+  "timeline": [
+    {
+      "at": "2026-12-31T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-12-30T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@kestrel.dev."
+    },
+    {
+      "at": "2026-12-30T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Enterprise subscription by Tomas Reyes."
+    }
+  ],
+  "payments": []
+}

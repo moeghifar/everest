@@ -1,0 +1,70 @@
+{
+  "id": "INV-2056",
+  "customerId": "cus_18816",
+  "customer": "Tessera Labs",
+  "email": "billing@tessera.ai",
+  "plan": "Team",
+  "status": "paid",
+  "amount": 602,
+  "currency": "USD",
+  "issued": "2026-10-08",
+  "due": "2026-10-22",
+  "paidAt": "2026-10-08",
+  "method": "Wire transfer",
+  "lines": [
+    {
+      "description": "Team plan, 29 seats",
+      "qty": 29,
+      "unit": 18
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 20,
+      "unit": 4
+    }
+  ],
+  "subtotal": 602,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 602,
+  "po": "PO-61483",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "194 Quay Side, US",
+  "owner": "Maren Solvik",
+  "seats": 29,
+  "timeline": [
+    {
+      "at": "2026-10-08T16:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Wire transfer, settled in full."
+    },
+    {
+      "at": "2026-10-09T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-08T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@tessera.ai."
+    },
+    {
+      "at": "2026-10-08T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Maren Solvik."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-08T16:00Z",
+      "amount": 602,
+      "method": "Wire transfer",
+      "status": "succeeded",
+      "ref": "pay_c9ek"
+    }
+  ]
+}

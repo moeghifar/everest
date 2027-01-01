@@ -1,0 +1,151 @@
+---
+import { company } from "../../data/company";
+
+const { footer, contact } = company;
+---
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="about">
+        <p class="tagline">{company.tagline}.</p>
+        <p class="muted">{footer.line}</p>
+      </div>
+      <nav aria-label="Sitemap" class="sitemap">
+        {footer.columns.map(({ title, links }) => (
+          <div>
+            <h2>{title}</h2>
+            <ul>
+              {links.map(({ href, label }) => (
+                <li>
+                  <a {href}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div>
+          <h2>Offices</h2>
+          <ul>
+            {contact.offices.map(({ city, position }) => (
+              <li>
+                {city}
+                <span class="muted">{position}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>© {new Date().getFullYear()} {company.legalName}</p>
+      <a href="#top">Back to the top</a>
+    </div>
+    <p class="giant" aria-hidden="true">{company.name}</p>
+  </div>
+</footer>
+
+<style>
+footer {
+  padding-block-start: var(--space-8);
+  border-block-start: 1px solid var(--color-border);
+  overflow: clip;
+}
+
+.top {
+  display: grid;
+  gap: var(--space-7);
+
+  @container (inline-size > 56rem) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-8);
+  }
+}
+
+.about {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.tagline {
+  max-inline-size: 16ch;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.1;
+}
+
+.sitemap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-6) var(--space-5);
+
+  & h2 {
+    margin-block-end: var(--space-3);
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    font-stretch: 100%;
+    letter-spacing: 0;
+    line-height: var(--leading);
+  }
+
+  & ul {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  & a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--color-accent);
+    }
+  }
+
+  & span {
+    display: block;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  justify-content: space-between;
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+
+  & a {
+    color: inherit;
+  }
+}
+
+/* The name once more, too big to fit, cut by the bottom edge of the page. */
+.giant {
+  max-inline-size: none;
+  margin-block: var(--space-6) -0.19em;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: calc(var(--text-5xl) * 1.55);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
+  line-height: 0.8;
+  white-space: nowrap;
+  user-select: none;
+}
+</style>

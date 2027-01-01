@@ -1,0 +1,117 @@
+/* The token contract. Components read these names and nothing else.
+   A theme is a block that reassigns them; see themes.css.
+
+   Declared on [data-theme] as well as :root so that any subtree can carry its
+   own theme: derived tokens (spacing × density) are recomputed there. */
+@layer tokens {
+  :root,
+  [data-theme] {
+    /* Colour. light-dark() picks a side from the element's color-scheme. */
+    --color-bg: light-dark(oklch(97.5% 0.006 255), oklch(18% 0.02 265));
+    --color-surface: light-dark(oklch(100% 0 0), oklch(22% 0.022 265));
+    --color-surface-raised: light-dark(oklch(94.5% 0.009 255), oklch(27% 0.025 265));
+    --color-text: light-dark(oklch(23% 0.03 265), oklch(94% 0.008 255));
+    --color-text-muted: light-dark(oklch(45% 0.025 260), oklch(75% 0.02 260));
+    --color-border: light-dark(oklch(86% 0.012 255), oklch(36% 0.025 265));
+    --color-accent: light-dark(oklch(49% 0.2 355), oklch(78% 0.13 355));
+    --color-accent-text: light-dark(oklch(99% 0 0), oklch(18% 0.04 355));
+    --color-accent-soft: color-mix(in oklch, var(--color-accent) 12%, var(--color-bg));
+    --color-focus: var(--color-accent);
+
+    /* Type. Webfonts are loaded by the app; every stack degrades to system. */
+    --font-sans: "Archivo Variable", system-ui, sans-serif;
+    --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --font-body: var(--font-sans);
+    --font-display: var(--font-sans);
+    --display-weight: 800;
+    --display-stretch: 76%;
+    --display-tracking: 0em;
+    --leading: 1.55;
+
+    /* Fluid from a 20rem to a 90rem viewport; no breakpoints involved. */
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: clamp(1.125rem, 1.09rem + 0.18vw, 1.25rem);
+    --text-xl: clamp(1.25rem, 1.18rem + 0.36vw, 1.5rem);
+    --text-2xl: clamp(1.5rem, 1.36rem + 0.71vw, 2rem);
+    --text-3xl: clamp(2rem, 1.71rem + 1.43vw, 3rem);
+    --text-4xl: clamp(2.75rem, 1.68rem + 5.36vw, 6.5rem);
+    /* Poster size for a landing hero. Themes with a wide display face set it smaller. */
+    --text-5xl: clamp(2.875rem, 1.05rem + 8.6vw, 9.25rem);
+
+    /* Space. A theme changes --density, never the individual steps. */
+    --density: 1;
+    --space-1: calc(0.25rem * var(--density));
+    --space-2: calc(0.5rem * var(--density));
+    --space-3: calc(0.75rem * var(--density));
+    --space-4: calc(1rem * var(--density));
+    --space-5: calc(1.5rem * var(--density));
+    --space-6: calc(clamp(1.5rem, 1.36rem + 0.71vw, 2rem) * var(--density));
+    --space-7: calc(clamp(2rem, 1.71rem + 1.43vw, 3rem) * var(--density));
+    --space-8: calc(clamp(3rem, 2.14rem + 4.29vw, 6rem) * var(--density));
+    /* The gap between the sections of a long page. */
+    --space-9: calc(clamp(4rem, 2.3rem + 8.5vw, 10rem) * var(--density));
+
+    --radius-sm: 0.125rem;
+    --radius-md: 0.25rem;
+    --radius-lg: 0.5rem;
+
+    --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.08);
+    --shadow-md: 0 4px 16px oklch(0% 0 0 / 0.12);
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 120ms;
+    --duration-normal: 240ms;
+
+    --measure: 65ch;
+
+    /* Status. Each has a soft variant for backgrounds; text in the strong
+       colour on its soft variant, or on a surface, passes AA. */
+    --color-success: light-dark(oklch(44% 0.12 155), oklch(80% 0.15 155));
+    --color-warning: light-dark(oklch(47% 0.11 70), oklch(83% 0.13 82));
+    --color-danger: light-dark(oklch(49% 0.19 27), oklch(77% 0.14 24));
+    --color-info: light-dark(oklch(47% 0.14 250), oklch(80% 0.1 245));
+    --color-success-soft: color-mix(in oklab, var(--color-success) 13%, var(--color-surface));
+    --color-warning-soft: color-mix(in oklab, var(--color-warning) 14%, var(--color-surface));
+    --color-danger-soft: color-mix(in oklab, var(--color-danger) 12%, var(--color-surface));
+    --color-info-soft: color-mix(in oklab, var(--color-info) 12%, var(--color-surface));
+    /* Behind a modal dialog or an off-canvas panel. */
+    --color-scrim: light-dark(oklch(20% 0.02 265 / 0.45), oklch(8% 0.02 265 / 0.65));
+
+    /* Chart series, in the order they are assigned. Each holds 3:1 against a surface. */
+    --chart-1: light-dark(oklch(55% 0.2 355), oklch(74% 0.15 355));
+    --chart-2: light-dark(oklch(52% 0.15 270), oklch(73% 0.12 275));
+    --chart-3: light-dark(oklch(58% 0.1 195), oklch(76% 0.1 195));
+    --chart-4: light-dark(oklch(62% 0.13 70), oklch(80% 0.12 80));
+    --chart-5: light-dark(oklch(54% 0.16 310), oklch(74% 0.12 310));
+    --chart-6: light-dark(oklch(60% 0.02 260), oklch(66% 0.02 260));
+
+    /* App-shaped layouts: small type, control heights, shell sizes, stacking. */
+    --text-xs: 0.75rem;
+    --radius-full: 999rem;
+    --shadow-lg: 0 24px 64px oklch(0% 0 0 / 0.24);
+    --size-icon: 1.125rem;
+    --size-control: calc(2.25rem * var(--density));
+    --size-control-sm: calc(1.75rem * var(--density));
+    --size-topbar: calc(3.5rem * var(--density));
+    --size-sidebar: 15rem;
+    --size-sidebar-collapsed: calc(2.25rem * var(--density) + 2 * var(--space-3));
+    --z-sticky: 10;
+    --z-drawer: 20;
+    --z-toast: 30;
+  }
+
+  /* Scheme: follows the OS unless data-scheme pins it. Works on any subtree. */
+  :root {
+    color-scheme: light dark;
+  }
+
+  [data-scheme="light"] {
+    color-scheme: light;
+  }
+
+  [data-scheme="dark"] {
+    color-scheme: dark;
+  }
+}

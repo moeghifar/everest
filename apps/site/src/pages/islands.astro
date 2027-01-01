@@ -1,0 +1,117 @@
+---
+import ReactCounter from "../components/react/Counter";
+import SolidCounter from "../components/solid/Counter";
+import SvelteCounter from "../components/svelte/Counter.svelte";
+import VueCounter from "../components/vue/Counter.vue";
+import Layout from "../layouts/Layout.astro";
+
+const directives = [
+  [
+    "client:load",
+    "Hydrate as soon as the page loads. For controls a visitor will reach for immediately.",
+  ],
+  ["client:idle", "Hydrate when the main thread is free. The sensible default for most islands."],
+  ["client:visible", "Hydrate when the island scrolls into view. For anything below the fold."],
+  [
+    "client:media",
+    "Hydrate only while a media query matches. For controls that exist at one screen size.",
+  ],
+  [
+    "client:only",
+    "Skip server rendering and render in the browser. A last resort: it shows nothing without JavaScript.",
+  ],
+];
+---
+
+<Layout
+  title="Islands"
+  description="Four framework islands on one Astro page, each with a different hydration directive, all sharing one nanostore."
+>
+  <div class="stack intro" style="--gap: var(--space-5);">
+    <h1>Four frameworks, one store.</h1>
+    <p class="lede">
+      Each counter is rendered by a different framework and hydrated by a different directive. All
+      four read and write the same <code>$count</code> from <code>@repo/stores</code>, so pressing
+      one updates the others.
+    </p>
+  </div>
+
+  <section aria-labelledby="counters" class="stack" style="--gap: var(--space-5);">
+    <h2 id="counters" class="visually-hidden">The counters</h2>
+    <div class="grid" style="--min: 17rem;">
+      <div class="stack" style="--gap: var(--space-2);">
+        <p><span class="tag">client:load</span></p>
+        <VueCounter client:load label="Vue 3.6 Vapor"
+          >Hydrates as soon as the page loads.</VueCounter
+        >
+      </div>
+      <div class="stack" style="--gap: var(--space-2);">
+        <p><span class="tag">client:idle</span></p>
+        <ReactCounter client:idle label="React 19">Hydrates when the browser is idle.</ReactCounter>
+      </div>
+      <div class="stack" style="--gap: var(--space-2);">
+        <p><span class="tag">client:visible</span></p>
+        <SolidCounter client:visible label="Solid 2"
+          >Hydrates when it scrolls into view.</SolidCounter
+        >
+      </div>
+      <div class="stack" style="--gap: var(--space-2);">
+        <p><span class="tag">client:media</span></p>
+        <SvelteCounter client:media="(min-width: 40rem)" label="Svelte 5">
+          Hydrates only at 40rem and wider. On a phone it stays server HTML and does not respond.
+        </SvelteCounter>
+      </div>
+    </div>
+    <p class="muted">
+      With JavaScript off, all four still render as server HTML showing zero. They are progressive
+      enhancements of real markup, not empty mount points.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="store">
+    <h2 id="store">The shared store</h2>
+    <div class="stack">
+      <p>
+        State lives in <code>packages/stores</code> as nanostores. An island imports the store and
+        its framework's binding; it never imports another island. This is the whole store:
+      </p>
+      <pre><code>{`import { atom, computed } from "nanostores";
+
+export const $count = atom(0);
+export const $double = computed($count, (n) => n * 2);
+
+export const increment = () => $count.set($count.get() + 1);
+export const reset = () => $count.set(0);`}</code></pre>
+      <p>
+        Vue and React read it with <code>useStore</code> from their nanostores binding. Svelte reads
+        it with the
+        <code>$store</code> syntax, because a nanostore already satisfies the Svelte store contract.
+        Solid uses a ten-line adapter in <code>src/components/solid/store.ts</code>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="directives">
+    <h2 id="directives">Choosing a directive</h2>
+    <dl class="defs">
+      {directives.map(([name, text]) => (
+        <div>
+          <dt>
+            <code>{name}</code>
+          </dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</Layout>
+
+<style>
+.intro {
+  padding-block: var(--space-7);
+}
+
+section:not(.section) {
+  padding-block-end: var(--space-7);
+}
+</style>

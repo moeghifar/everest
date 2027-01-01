@@ -1,0 +1,65 @@
+{
+  "id": "INV-2063",
+  "customerId": "cus_1119",
+  "customer": "Lumen Dental Group",
+  "email": "billing@lumendental.com",
+  "plan": "Business",
+  "status": "paid",
+  "amount": 1440,
+  "currency": "USD",
+  "issued": "2026-10-18",
+  "due": "2026-11-01",
+  "paidAt": "2026-10-24",
+  "method": "SEPA debit",
+  "lines": [
+    {
+      "description": "Business plan, 45 seats",
+      "qty": 45,
+      "unit": 32
+    }
+  ],
+  "subtotal": 1440,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 1440,
+  "po": "PO-21508",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "35 Cedar Avenue, US",
+  "owner": "Idris Okafor",
+  "seats": 45,
+  "timeline": [
+    {
+      "at": "2026-10-24T10:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "SEPA debit, settled in full."
+    },
+    {
+      "at": "2026-10-19T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-18T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@lumendental.com."
+    },
+    {
+      "at": "2026-10-18T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-24T10:00Z",
+      "amount": 1440,
+      "method": "SEPA debit",
+      "status": "succeeded",
+      "ref": "pay_bum8"
+    }
+  ]
+}

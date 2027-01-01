@@ -1,0 +1,65 @@
+{
+  "id": "INV-2084",
+  "customerId": "cus_uv3",
+  "customer": "Kestrel Robotics",
+  "email": "billing@kestrel.dev",
+  "plan": "Enterprise",
+  "status": "paid",
+  "amount": 6534,
+  "currency": "USD",
+  "issued": "2026-11-23",
+  "due": "2026-12-23",
+  "paidAt": "2026-11-23",
+  "method": "Mastercard ending 5510",
+  "lines": [
+    {
+      "description": "Enterprise plan, 121 seats",
+      "qty": 121,
+      "unit": 54
+    }
+  ],
+  "subtotal": 6534,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 6534,
+  "po": null,
+  "notes": "Net 30. Thank you for renewing with us.",
+  "address": "105 Quay Side, US",
+  "owner": "Tomas Reyes",
+  "seats": 121,
+  "timeline": [
+    {
+      "at": "2026-11-23T10:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Mastercard ending 5510, settled in full."
+    },
+    {
+      "at": "2026-11-24T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-23T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@kestrel.dev."
+    },
+    {
+      "at": "2026-11-23T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Enterprise subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-11-23T10:00Z",
+      "amount": 6534,
+      "method": "Mastercard ending 5510",
+      "status": "succeeded",
+      "ref": "pay_bu0p"
+    }
+  ]
+}

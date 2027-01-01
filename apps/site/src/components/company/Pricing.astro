@@ -1,0 +1,28 @@
+---
+import { company } from "../../data/company";
+import PricingPlans from "../vue/Pricing.vue";
+import SectionHead from "./SectionHead.astro";
+
+const { pricing } = company;
+---
+
+<section id="pricing" class="l-section" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <SectionHead id="pricing-title" title={pricing.title} lede={pricing.lede} />
+    <PricingPlans
+      client:visible
+      plans={pricing.plans}
+      maxSeats={pricing.maxSeats}
+      currency={company.currency}
+    />
+    <p class="note">{pricing.note}</p>
+  </div>
+</section>
+
+<style>
+.note {
+  margin-block-start: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+</style>

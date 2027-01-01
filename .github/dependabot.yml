@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # The npm ecosystem covers pnpm: it reads pnpm-lock.yaml and the catalog in pnpm-workspace.yaml.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait before proposing a new release, so a bad publish is pulled before it gets here.
+    cooldown:
+      default-days: 7
+    groups:
+      npm-deps:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

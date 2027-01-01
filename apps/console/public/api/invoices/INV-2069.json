@@ -1,0 +1,70 @@
+{
+  "id": "INV-2069",
+  "customerId": "cus_uv3",
+  "customer": "Kestrel Robotics",
+  "email": "billing@kestrel.dev",
+  "plan": "Enterprise",
+  "status": "paid",
+  "amount": 7734,
+  "currency": "USD",
+  "issued": "2026-10-11",
+  "due": "2026-11-10",
+  "paidAt": "2026-10-16",
+  "method": "Amex ending 1007",
+  "lines": [
+    {
+      "description": "Enterprise plan, 121 seats",
+      "qty": 121,
+      "unit": 54
+    },
+    {
+      "description": "Onboarding workshop",
+      "qty": 1,
+      "unit": 1200
+    }
+  ],
+  "subtotal": 7734,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 7734,
+  "po": null,
+  "notes": "Net 30. Thank you for renewing with us.",
+  "address": "47 Harbour Road, US",
+  "owner": "Tomas Reyes",
+  "seats": 121,
+  "timeline": [
+    {
+      "at": "2026-10-16T08:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Amex ending 1007, settled in full."
+    },
+    {
+      "at": "2026-10-12T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-11T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@kestrel.dev."
+    },
+    {
+      "at": "2026-10-11T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Enterprise subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-16T08:00Z",
+      "amount": 7734,
+      "method": "Amex ending 1007",
+      "status": "succeeded",
+      "ref": "pay_b156"
+    }
+  ]
+}

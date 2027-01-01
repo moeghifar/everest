@@ -1,0 +1,70 @@
+{
+  "id": "INV-2054",
+  "customerId": "cus_1bb19",
+  "customer": "Anvil Works",
+  "email": "billing@anvilworks.de",
+  "plan": "Starter",
+  "status": "paid",
+  "amount": 121.2,
+  "currency": "USD",
+  "issued": "2026-10-16",
+  "due": "2026-10-30",
+  "paidAt": "2026-10-23",
+  "method": "ACH transfer",
+  "lines": [
+    {
+      "description": "Starter plan, workspace",
+      "qty": 1,
+      "unit": 49
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 13,
+      "unit": 4
+    }
+  ],
+  "subtotal": 101,
+  "tax": 20.2,
+  "taxRate": 0.2,
+  "total": 121.2,
+  "po": "PO-10923",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "227 Quay Side, DE",
+  "owner": "Tomas Reyes",
+  "seats": 3,
+  "timeline": [
+    {
+      "at": "2026-10-23T11:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "ACH transfer, settled in full."
+    },
+    {
+      "at": "2026-10-17T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-16T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@anvilworks.de."
+    },
+    {
+      "at": "2026-10-16T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Starter subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-23T11:00Z",
+      "amount": 121.2,
+      "method": "ACH transfer",
+      "status": "succeeded",
+      "ref": "pay_j4a9"
+    }
+  ]
+}

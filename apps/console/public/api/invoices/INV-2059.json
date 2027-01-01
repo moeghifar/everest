@@ -1,0 +1,62 @@
+{
+  "id": "INV-2059",
+  "customerId": "cus_15513",
+  "customer": "Vantage Surveying",
+  "email": "billing@vantagesurvey.com",
+  "plan": "Team",
+  "status": "void",
+  "amount": 268,
+  "currency": "USD",
+  "issued": "2026-10-24",
+  "due": "2026-11-07",
+  "paidAt": null,
+  "method": "SEPA debit",
+  "lines": [
+    {
+      "description": "Team plan, 10 seats",
+      "qty": 10,
+      "unit": 18
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 22,
+      "unit": 4
+    }
+  ],
+  "subtotal": 268,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 268,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "17 Quay Side, US",
+  "owner": "Idris Okafor",
+  "seats": 10,
+  "timeline": [
+    {
+      "at": "2026-10-29T00:00Z",
+      "kind": "void",
+      "title": "Invoice voided",
+      "detail": "Subscription cancelled before the due date."
+    },
+    {
+      "at": "2026-10-25T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-24T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@vantagesurvey.com."
+    },
+    {
+      "at": "2026-10-24T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Idris Okafor."
+    }
+  ],
+  "payments": []
+}

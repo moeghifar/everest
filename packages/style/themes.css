@@ -1,0 +1,99 @@
+/* Themes reassign tokens and do nothing else. The default theme, ridge, is
+   the :root block in tokens.css and needs no attribute. To add a theme, add
+   one block here and one option to the picker. */
+@layer tokens {
+  /* treeline: a reading theme. Serif, roomy, soft corners, pine green. */
+  [data-theme="treeline"] {
+    --color-bg: light-dark(oklch(96.5% 0.012 125), oklch(19% 0.02 155));
+    --color-surface: light-dark(oklch(98.8% 0.008 125), oklch(23% 0.022 155));
+    --color-surface-raised: light-dark(oklch(93% 0.018 125), oklch(28% 0.025 155));
+    --color-text: light-dark(oklch(24% 0.03 150), oklch(93% 0.015 120));
+    --color-text-muted: light-dark(oklch(43% 0.03 150), oklch(76% 0.025 130));
+    --color-border: light-dark(oklch(84% 0.022 130), oklch(37% 0.025 150));
+    --color-accent: light-dark(oklch(43% 0.11 155), oklch(81% 0.13 150));
+    --color-accent-text: light-dark(oklch(98% 0.01 125), oklch(19% 0.03 155));
+
+    --font-body: var(--font-serif);
+    --font-display: var(--font-serif);
+    --display-weight: 500;
+    --display-stretch: 100%;
+    --display-tracking: -0.015em;
+    --leading: 1.65;
+    --text-base: 1.125rem;
+    --text-5xl: clamp(2.625rem, 1.2rem + 6.6vw, 7.75rem);
+
+    --density: 1.15;
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.75rem;
+    --shadow-sm: 0 1px 3px oklch(30% 0.05 150 / 0.1);
+    --shadow-md: 0 12px 32px oklch(30% 0.05 150 / 0.14);
+    --duration-normal: 360ms;
+
+    --color-success: light-dark(oklch(43% 0.11 150), oklch(81% 0.14 150));
+    --color-warning: light-dark(oklch(46% 0.1 75), oklch(83% 0.12 85));
+    --color-danger: light-dark(oklch(47% 0.16 32), oklch(78% 0.12 30));
+    --color-info: light-dark(oklch(45% 0.09 225), oklch(80% 0.08 220));
+    --color-scrim: light-dark(oklch(24% 0.03 150 / 0.4), oklch(10% 0.02 155 / 0.65));
+    --chart-1: light-dark(oklch(50% 0.12 155), oklch(76% 0.13 152));
+    --chart-2: light-dark(oklch(64% 0.12 85), oklch(80% 0.11 88));
+    --chart-3: light-dark(oklch(55% 0.13 40), oklch(72% 0.11 42));
+    --chart-4: light-dark(oklch(52% 0.08 225), oklch(74% 0.07 222));
+    --chart-5: light-dark(oklch(50% 0.1 340), oklch(72% 0.09 340));
+    --chart-6: light-dark(oklch(62% 0.03 130), oklch(64% 0.03 140));
+    --shadow-lg: 0 28px 72px oklch(30% 0.05 150 / 0.24);
+  }
+
+  /* glacier: an instrument panel. Monospace display, dense, square, no shadow. */
+  [data-theme="glacier"] {
+    --color-bg: light-dark(oklch(98.5% 0.008 215), oklch(15% 0.025 235));
+    --color-surface: light-dark(oklch(100% 0 0), oklch(19% 0.028 235));
+    --color-surface-raised: light-dark(oklch(94.5% 0.018 215), oklch(24% 0.032 235));
+    --color-text: light-dark(oklch(20% 0.03 235), oklch(95% 0.01 215));
+    --color-text-muted: light-dark(oklch(43% 0.035 230), oklch(76% 0.03 220));
+    --color-border: light-dark(oklch(74% 0.035 220), oklch(42% 0.045 225));
+    --color-accent: light-dark(oklch(45% 0.11 225), oklch(85% 0.11 200));
+    --color-accent-text: light-dark(oklch(99% 0 0), oklch(16% 0.03 235));
+
+    --font-body: system-ui, sans-serif;
+    --font-display: var(--font-mono);
+    --display-weight: 700;
+    --display-stretch: 100%;
+    --display-tracking: -0.045em;
+    --leading: 1.5;
+    --text-sm: 0.8125rem;
+    --text-base: 0.9375rem;
+    --text-5xl: clamp(2.125rem, 0.9rem + 5.6vw, 6.5rem);
+
+    --density: 0.85;
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --shadow-sm: none;
+    --shadow-md: 0 0 0 1px var(--color-text);
+    --duration-normal: 120ms;
+
+    --color-success: light-dark(oklch(44% 0.12 160), oklch(82% 0.15 160));
+    --color-warning: light-dark(oklch(47% 0.11 65), oklch(84% 0.14 85));
+    --color-danger: light-dark(oklch(49% 0.2 25), oklch(76% 0.15 22));
+    --color-info: light-dark(oklch(46% 0.13 255), oklch(80% 0.1 250));
+    --color-scrim: light-dark(oklch(20% 0.03 235 / 0.45), oklch(6% 0.02 235 / 0.7));
+    --chart-1: light-dark(oklch(50% 0.13 230), oklch(78% 0.12 205));
+    --chart-2: light-dark(oklch(66% 0.11 195), oklch(66% 0.12 250));
+    --chart-3: light-dark(oklch(64% 0.14 65), oklch(82% 0.13 80));
+    --chart-4: light-dark(oklch(54% 0.18 345), oklch(72% 0.15 345));
+    --chart-5: light-dark(oklch(56% 0.12 155), oklch(78% 0.13 155));
+    --chart-6: light-dark(oklch(60% 0.03 225), oklch(62% 0.035 225));
+    --radius-full: 0;
+    --shadow-lg: 0 0 0 1px var(--color-text);
+  }
+
+  /* Reduced motion is a token change too: every transition reads these. */
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-theme] {
+      --duration-fast: 0ms;
+      --duration-normal: 0ms;
+    }
+  }
+}

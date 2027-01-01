@@ -1,0 +1,70 @@
+{
+  "id": "INV-2067",
+  "customerId": "cus_wx5",
+  "customer": "Tallis Freight",
+  "email": "billing@tallisfreight.com",
+  "plan": "Business",
+  "status": "paid",
+  "amount": 3468,
+  "currency": "USD",
+  "issued": "2026-10-15",
+  "due": "2026-10-29",
+  "paidAt": "2026-10-16",
+  "method": "Mastercard ending 5510",
+  "lines": [
+    {
+      "description": "Business plan, 107 seats",
+      "qty": 107,
+      "unit": 32
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 11,
+      "unit": 4
+    }
+  ],
+  "subtotal": 3468,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 3468,
+  "po": "PO-60868",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "213 Quay Side, US",
+  "owner": "Idris Okafor",
+  "seats": 107,
+  "timeline": [
+    {
+      "at": "2026-10-16T15:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Mastercard ending 5510, settled in full."
+    },
+    {
+      "at": "2026-10-16T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-15T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@tallisfreight.com."
+    },
+    {
+      "at": "2026-10-15T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-16T15:00Z",
+      "amount": 3468,
+      "method": "Mastercard ending 5510",
+      "status": "succeeded",
+      "ref": "pay_2x00"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "INV-2099",
+  "customerId": "cus_1008",
+  "customer": "Pinecrest Schools",
+  "email": "billing@pinecrest.edu",
+  "plan": "Business",
+  "status": "paid",
+  "amount": 1372,
+  "currency": "USD",
+  "issued": "2026-12-14",
+  "due": "2026-12-28",
+  "paidAt": "2026-12-20",
+  "method": "ACH transfer",
+  "lines": [
+    {
+      "description": "Business plan, 38 seats",
+      "qty": 38,
+      "unit": 32
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 39,
+      "unit": 4
+    }
+  ],
+  "subtotal": 1372,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 1372,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "21 Quay Side, CA",
+  "owner": "Maren Solvik",
+  "seats": 38,
+  "timeline": [
+    {
+      "at": "2026-12-20T15:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "ACH transfer, settled in full."
+    },
+    {
+      "at": "2026-12-15T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-12-14T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@pinecrest.edu."
+    },
+    {
+      "at": "2026-12-14T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Maren Solvik."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-12-20T15:00Z",
+      "amount": 1372,
+      "method": "ACH transfer",
+      "status": "succeeded",
+      "ref": "pay_ipoc"
+    }
+  ]
+}

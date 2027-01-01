@@ -1,0 +1,65 @@
+{
+  "id": "INV-2065",
+  "customerId": "cus_yz7",
+  "customer": "Meridian Grid",
+  "email": "billing@meridiangrid.io",
+  "plan": "Business",
+  "status": "paid",
+  "amount": 3424,
+  "currency": "USD",
+  "issued": "2026-10-08",
+  "due": "2026-10-22",
+  "paidAt": "2026-10-08",
+  "method": "Amex ending 1007",
+  "lines": [
+    {
+      "description": "Business plan, 107 seats",
+      "qty": 107,
+      "unit": 32
+    }
+  ],
+  "subtotal": 3424,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 3424,
+  "po": "PO-31429",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "8 Station Street, AU",
+  "owner": "Tomas Reyes",
+  "seats": 107,
+  "timeline": [
+    {
+      "at": "2026-10-08T13:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Amex ending 1007, settled in full."
+    },
+    {
+      "at": "2026-10-09T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-08T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@meridiangrid.io."
+    },
+    {
+      "at": "2026-10-08T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-08T13:00Z",
+      "amount": 3424,
+      "method": "Amex ending 1007",
+      "status": "succeeded",
+      "ref": "pay_fkl6"
+    }
+  ]
+}

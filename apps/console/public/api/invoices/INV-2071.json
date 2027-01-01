@@ -1,0 +1,65 @@
+{
+  "id": "INV-2071",
+  "customerId": "cus_rs0",
+  "customer": "Fernhill Logistics",
+  "email": "billing@fernhill.co",
+  "plan": "Enterprise",
+  "status": "paid",
+  "amount": 20088,
+  "currency": "USD",
+  "issued": "2026-10-17",
+  "due": "2026-11-16",
+  "paidAt": "2026-10-24",
+  "method": "Wire transfer",
+  "lines": [
+    {
+      "description": "Enterprise plan, 310 seats",
+      "qty": 310,
+      "unit": 54
+    }
+  ],
+  "subtotal": 16740,
+  "tax": 3348,
+  "taxRate": 0.2,
+  "total": 20088,
+  "po": "PO-39174",
+  "notes": "Net 30. Thank you for renewing with us.",
+  "address": "143 Harbour Road, DE",
+  "owner": "Maren Solvik",
+  "seats": 310,
+  "timeline": [
+    {
+      "at": "2026-10-24T17:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Wire transfer, settled in full."
+    },
+    {
+      "at": "2026-10-18T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-17T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@fernhill.co."
+    },
+    {
+      "at": "2026-10-17T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Enterprise subscription by Maren Solvik."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-24T17:00Z",
+      "amount": 20088,
+      "method": "Wire transfer",
+      "status": "succeeded",
+      "ref": "pay_btby"
+    }
+  ]
+}

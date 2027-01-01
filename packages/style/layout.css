@@ -1,0 +1,53 @@
+/* Layout primitives. They arrange children and own no colour. */
+@layer layout {
+  /* Page gutter and max width. Also the container that children query. */
+  .wrap {
+    inline-size: min(100% - 2 * var(--space-5), 76rem);
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+
+  /* Vertical rhythm: one gap, set by --gap, between every child. */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap, var(--space-4));
+
+    /* Let wide children (a pre, a table) scroll instead of stretching the column. */
+    & > * {
+      min-inline-size: 0;
+    }
+  }
+
+  /* Items in a row that wrap when they run out of room. */
+  .cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap, var(--space-3));
+  }
+
+  /* As many equal columns as fit --min; no media queries. */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 16rem), 100%), 1fr));
+    gap: var(--gap, var(--space-5));
+  }
+
+  /* A titled section: heading beside the content once the container allows. */
+  .section {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-7);
+    border-block-start: 1px solid var(--color-border);
+
+    & > * {
+      min-inline-size: 0;
+    }
+
+    @container (inline-size > 60rem) {
+      grid-template-columns: 18rem minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+  }
+}

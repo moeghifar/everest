@@ -1,0 +1,70 @@
+{
+  "id": "INV-2085",
+  "customerId": "cus_tu2",
+  "customer": "Brightwater Health",
+  "email": "billing@brightwater.health",
+  "plan": "Enterprise",
+  "status": "paid",
+  "amount": 16306,
+  "currency": "USD",
+  "issued": "2026-11-11",
+  "due": "2026-12-11",
+  "paidAt": "2026-11-13",
+  "method": "SEPA debit",
+  "lines": [
+    {
+      "description": "Enterprise plan, 301 seats",
+      "qty": 301,
+      "unit": 54
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 13,
+      "unit": 4
+    }
+  ],
+  "subtotal": 16306,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 16306,
+  "po": "PO-41259",
+  "notes": "Net 30. Thank you for renewing with us.",
+  "address": "237 Station Street, US",
+  "owner": "Chloe Bertrand",
+  "seats": 301,
+  "timeline": [
+    {
+      "at": "2026-11-13T14:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "SEPA debit, settled in full."
+    },
+    {
+      "at": "2026-11-12T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-11T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@brightwater.health."
+    },
+    {
+      "at": "2026-11-11T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Enterprise subscription by Chloe Bertrand."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-11-13T14:00Z",
+      "amount": 16306,
+      "method": "SEPA debit",
+      "status": "succeeded",
+      "ref": "pay_ah9z"
+    }
+  ]
+}

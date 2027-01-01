@@ -1,0 +1,271 @@
+---
+import { company } from "../../data/company";
+import ThemePicker from "../ThemePicker.astro";
+---
+
+<header>
+  <div class="wrap bar">
+    <a class="wordmark" href="#top" aria-label={`${company.name}, back to top`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <!-- Placeholder: replace with the real logo. -->
+        <path d="M4 4h16v16H4zM4 4l16 16M20 4 4 20"></path>
+      </svg>
+      {company.name}
+    </a>
+    <nav aria-label="Sections" class="links">
+      <ul>
+        {company.nav.map(({ href, label }) => (
+          <li>
+            <a {href}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="tools">
+      <ThemePicker />
+      <a class="button cta" href={company.cta.href}>{company.cta.label}</a>
+      <button type="button" class="button quiet open" popovertarget="menu">Menu</button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <div id="menu" popover>
+    <div class="sheet">
+      <button type="button" class="button quiet" popovertarget="menu" popovertargetaction="hide">
+        Close
+      </button>
+      <nav aria-label="Sections, small screens">
+        <ul>
+          {company.nav.map(({ href, label }) => (
+            <li>
+              <a {href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a class="button l-big" href={company.cta.href}>{company.cta.label}</a>
+      <p class="muted">
+        <a href={`mailto:${company.email}`}>{company.email}</a><br>
+        <a href={`tel:${company.phone.replaceAll(" ", "")}`}>{company.phone}</a>
+      </p>
+    </div>
+  </div>
+</header>
+
+<script>
+// A link inside the menu scrolls the page, so the menu has to get out of the way.
+// Without this script the links still work; the visitor closes the menu by hand.
+const menu = document.getElementById("menu");
+menu?.addEventListener("click", ({ target }) => {
+  if (target instanceof Element && target.closest("a")) menu.hidePopover();
+});
+</script>
+
+<style>
+header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  border-block-end: 1px solid transparent;
+  background: color-mix(in oklch, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(var(--space-3));
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding-block: var(--space-3);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
+  text-decoration: none;
+
+  & svg {
+    inline-size: 1.1em;
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+  }
+}
+
+.links {
+  display: none;
+  margin-inline: auto;
+
+  & ul {
+    display: flex;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  & a {
+    padding-block: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 550;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+
+  /* The picker's button is a child component; on a phone it has to be compact. */
+  & :global(theme-picker > .button) {
+    padding-inline: var(--space-3);
+    font-size: var(--text-sm);
+  }
+}
+
+.cta {
+  display: none;
+}
+
+.open {
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 64rem) {
+  .links {
+    display: block;
+  }
+
+  .cta {
+    display: inline-flex;
+  }
+
+  .open {
+    display: none;
+  }
+
+  .tools {
+    margin-inline-start: 0;
+  }
+}
+
+/* Reading progress and the hairline under the bar: both driven by scroll position, no script. */
+.progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  block-size: 2px;
+  background: var(--color-accent);
+  transform-origin: 0 50%;
+  scale: 0 1;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress {
+      animation: grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  header {
+    animation: rule linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 var(--space-8);
+  }
+}
+
+@keyframes grow {
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes rule {
+  to {
+    border-block-end-color: var(--color-border);
+  }
+}
+
+/* The small-screen menu: a native popover laid out as a full sheet. */
+#menu {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: var(--space-5);
+  border: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  opacity: 0;
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    display var(--duration-normal) allow-discrete,
+    overlay var(--duration-normal) allow-discrete;
+
+  &:popover-open {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  align-items: start;
+  min-block-size: 100%;
+
+  & > button {
+    align-self: end;
+  }
+
+  & nav {
+    inline-size: 100%;
+  }
+
+  & ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  & li {
+    max-inline-size: none;
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  & nav a {
+    display: block;
+    padding-block: var(--space-3);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.1;
+    text-decoration: none;
+  }
+
+  & p {
+    margin-block-start: auto;
+  }
+}
+</style>

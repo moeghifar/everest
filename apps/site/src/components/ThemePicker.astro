@@ -1,0 +1,86 @@
+---
+// Scheme and theme controls. The markup is plain radios in a native popover;
+// the custom element only copies the chosen value to <html> and localStorage.
+// Layout.astro restores both before first paint.
+const schemes = ["auto", "light", "dark"];
+const themes = ["ridge", "treeline", "glacier"];
+---
+
+<theme-picker>
+  <button type="button" class="button quiet" popovertarget="appearance">Appearance</button>
+  <div id="appearance" popover class="popover">
+    <div class="stack">
+      <fieldset class="stack" style="--gap: var(--space-1);">
+        <legend class="muted">Scheme</legend>
+        <div class="segmented">
+          {schemes.map((value) => (
+            <label>
+              <input type="radio" name="scheme" {value} checked={value === "auto"} />
+              {value}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="stack" style="--gap: var(--space-1);">
+        <legend class="muted">Theme</legend>
+        <div class="segmented">
+          {themes.map((value) => (
+            <label>
+              <input type="radio" name="theme" {value} checked={value === "ridge"} />
+              {value}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</theme-picker>
+
+<script>
+const root = document.documentElement;
+
+// Any radio or button named "scheme" or "theme" inside <theme-picker> is a control.
+type Control = HTMLInputElement | HTMLButtonElement;
+const isControl = (el: EventTarget | null): el is Control =>
+  (el instanceof HTMLInputElement || el instanceof HTMLButtonElement) && el.name !== "";
+
+const sync = () => {
+  for (const input of document.querySelectorAll<HTMLInputElement>("theme-picker input")) {
+    const current = root.dataset[input.name];
+    if (current) input.checked = current === input.value;
+  }
+};
+
+const apply = ({ target }: Event) => {
+  if (!isControl(target)) return;
+  root.dataset[target.name] = target.value;
+  try {
+    localStorage.setItem(target.name, target.value);
+  } catch {
+    // Storage can be blocked; the choice then lasts for this page only.
+  }
+  sync();
+};
+
+customElements.define(
+  "theme-picker",
+  class extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener("change", apply);
+      this.addEventListener("click", apply);
+      sync();
+    }
+  },
+);
+</script>
+
+<style>
+/* Without JavaScript the controls cannot work, so they stay hidden. */
+theme-picker:not(:defined) {
+  visibility: hidden;
+}
+
+.segmented label {
+  text-transform: capitalize;
+}
+</style>

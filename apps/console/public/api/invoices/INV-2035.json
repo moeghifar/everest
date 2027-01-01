@@ -1,0 +1,70 @@
+{
+  "id": "INV-2035",
+  "customerId": "cus_1bb19",
+  "customer": "Anvil Works",
+  "email": "billing@anvilworks.de",
+  "plan": "Starter",
+  "status": "paid",
+  "amount": 1498.8,
+  "currency": "USD",
+  "issued": "2026-10-02",
+  "due": "2026-10-16",
+  "paidAt": "2026-10-04",
+  "method": "Mastercard ending 5510",
+  "lines": [
+    {
+      "description": "Starter plan, workspace",
+      "qty": 1,
+      "unit": 49
+    },
+    {
+      "description": "Onboarding workshop",
+      "qty": 1,
+      "unit": 1200
+    }
+  ],
+  "subtotal": 1249,
+  "tax": 249.8,
+  "taxRate": 0.2,
+  "total": 1498.8,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "26 Station Street, DE",
+  "owner": "Tomas Reyes",
+  "seats": 3,
+  "timeline": [
+    {
+      "at": "2026-10-04T17:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Mastercard ending 5510, settled in full."
+    },
+    {
+      "at": "2026-10-03T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-02T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@anvilworks.de."
+    },
+    {
+      "at": "2026-10-02T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Starter subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-04T17:00Z",
+      "amount": 1498.8,
+      "method": "Mastercard ending 5510",
+      "status": "succeeded",
+      "ref": "pay_dz9m"
+    }
+  ]
+}

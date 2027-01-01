@@ -1,0 +1,479 @@
+{
+  "asOf": "2026-12-31",
+  "kpis": [
+    {
+      "id": "mrr",
+      "label": "Monthly recurring revenue",
+      "value": 71852,
+      "unit": "currency",
+      "delta": 4.8,
+      "good": "up",
+      "hint": "vs. November",
+      "spark": [
+        67567, 67846, 68231, 68452, 68614, 69009, 69249, 69747, 70099, 70525, 70849, 71271, 71598,
+        71852
+      ]
+    },
+    {
+      "id": "customers",
+      "label": "Paying customers",
+      "value": 20,
+      "unit": "number",
+      "delta": 5.3,
+      "good": "up",
+      "hint": "1 new this month",
+      "spark": [17, 17, 18, 18, 18, 19, 19, 18, 19, 19, 19, 20, 20, 20]
+    },
+    {
+      "id": "churn",
+      "label": "Revenue churn",
+      "value": 1.9,
+      "unit": "percent",
+      "delta": -0.4,
+      "good": "down",
+      "hint": "trailing 30 days",
+      "spark": [2.6, 2.5, 2.7, 2.4, 2.4, 2.5, 2.2, 2.3, 2.1, 2.2, 2, 2.1, 1.9, 1.9]
+    },
+    {
+      "id": "outstanding",
+      "label": "Outstanding invoices",
+      "value": 98686.4,
+      "unit": "currency",
+      "delta": 12.1,
+      "good": "down",
+      "hint": "15 invoices, 8 overdue",
+      "spark": [
+        84864, 86116, 87186, 88138, 88899, 90374, 91341, 92615, 93636, 95155, 95989, 97663, 98147,
+        98686
+      ]
+    }
+  ],
+  "revenue": {
+    "30d": [
+      {
+        "date": "2026-12-02",
+        "value": 2300,
+        "previous": 2019
+      },
+      {
+        "date": "2026-12-03",
+        "value": 2660,
+        "previous": 2383
+      },
+      {
+        "date": "2026-12-04",
+        "value": 2742,
+        "previous": 2501
+      },
+      {
+        "date": "2026-12-05",
+        "value": 2552,
+        "previous": 2387
+      },
+      {
+        "date": "2026-12-06",
+        "value": 2175,
+        "previous": 2020
+      },
+      {
+        "date": "2026-12-07",
+        "value": 1955,
+        "previous": 1833
+      },
+      {
+        "date": "2026-12-08",
+        "value": 2015,
+        "previous": 1890
+      },
+      {
+        "date": "2026-12-09",
+        "value": 2377,
+        "previous": 2180
+      },
+      {
+        "date": "2026-12-10",
+        "value": 2721,
+        "previous": 2457
+      },
+      {
+        "date": "2026-12-11",
+        "value": 2767,
+        "previous": 2485
+      },
+      {
+        "date": "2026-12-12",
+        "value": 2510,
+        "previous": 2167
+      },
+      {
+        "date": "2026-12-13",
+        "value": 2181,
+        "previous": 1865
+      },
+      {
+        "date": "2026-12-14",
+        "value": 1998,
+        "previous": 1691
+      },
+      {
+        "date": "2026-12-15",
+        "value": 2108,
+        "previous": 1762
+      },
+      {
+        "date": "2026-12-16",
+        "value": 2501,
+        "previous": 2067
+      },
+      {
+        "date": "2026-12-17",
+        "value": 2880,
+        "previous": 2404
+      },
+      {
+        "date": "2026-12-18",
+        "value": 2957,
+        "previous": 2468
+      },
+      {
+        "date": "2026-12-19",
+        "value": 2665,
+        "previous": 2259
+      },
+      {
+        "date": "2026-12-20",
+        "value": 2258,
+        "previous": 1975
+      },
+      {
+        "date": "2026-12-21",
+        "value": 2043,
+        "previous": 1796
+      },
+      {
+        "date": "2026-12-22",
+        "value": 2134,
+        "previous": 1912
+      },
+      {
+        "date": "2026-12-23",
+        "value": 2540,
+        "previous": 2320
+      },
+      {
+        "date": "2026-12-24",
+        "value": 2850,
+        "previous": 2646
+      },
+      {
+        "date": "2026-12-25",
+        "value": 2975,
+        "previous": 2807
+      },
+      {
+        "date": "2026-12-26",
+        "value": 2720,
+        "previous": 2568
+      },
+      {
+        "date": "2026-12-27",
+        "value": 2323,
+        "previous": 2174
+      },
+      {
+        "date": "2026-12-28",
+        "value": 2122,
+        "previous": 1955
+      },
+      {
+        "date": "2026-12-29",
+        "value": 2247,
+        "previous": 2046
+      },
+      {
+        "date": "2026-12-30",
+        "value": 2602,
+        "previous": 2324
+      },
+      {
+        "date": "2026-12-31",
+        "value": 2915,
+        "previous": 2548
+      }
+    ],
+    "90d": [
+      {
+        "date": "2026-10-08",
+        "value": 14597,
+        "previous": 12279
+      },
+      {
+        "date": "2026-10-15",
+        "value": 14985,
+        "previous": 12996
+      },
+      {
+        "date": "2026-10-22",
+        "value": 15221,
+        "previous": 13318
+      },
+      {
+        "date": "2026-10-29",
+        "value": 15432,
+        "previous": 13757
+      },
+      {
+        "date": "2026-11-05",
+        "value": 15349,
+        "previous": 13816
+      },
+      {
+        "date": "2026-11-12",
+        "value": 15548,
+        "previous": 13826
+      },
+      {
+        "date": "2026-11-19",
+        "value": 15803,
+        "previous": 14073
+      },
+      {
+        "date": "2026-11-26",
+        "value": 15815,
+        "previous": 13877
+      },
+      {
+        "date": "2026-12-03",
+        "value": 16130,
+        "previous": 14075
+      },
+      {
+        "date": "2026-12-10",
+        "value": 16207,
+        "previous": 13895
+      },
+      {
+        "date": "2026-12-17",
+        "value": 16478,
+        "previous": 13810
+      },
+      {
+        "date": "2026-12-24",
+        "value": 16711,
+        "previous": 13516
+      },
+      {
+        "date": "2026-12-31",
+        "value": 16710,
+        "previous": 13321
+      }
+    ],
+    "12m": [
+      {
+        "date": "2026-01-30",
+        "value": 48180,
+        "previous": 34813
+      },
+      {
+        "date": "2026-03-02",
+        "value": 50254,
+        "previous": 37504
+      },
+      {
+        "date": "2026-04-01",
+        "value": 51876,
+        "previous": 39172
+      },
+      {
+        "date": "2026-05-01",
+        "value": 53892,
+        "previous": 41251
+      },
+      {
+        "date": "2026-06-01",
+        "value": 56781,
+        "previous": 43354
+      },
+      {
+        "date": "2026-07-01",
+        "value": 58104,
+        "previous": 44457
+      },
+      {
+        "date": "2026-08-01",
+        "value": 59667,
+        "previous": 45838
+      },
+      {
+        "date": "2026-08-31",
+        "value": 61442,
+        "previous": 46399
+      },
+      {
+        "date": "2026-09-30",
+        "value": 63583,
+        "previous": 47675
+      },
+      {
+        "date": "2026-10-31",
+        "value": 66359,
+        "previous": 48202
+      },
+      {
+        "date": "2026-11-30",
+        "value": 69049,
+        "previous": 49511
+      },
+      {
+        "date": "2026-12-31",
+        "value": 71852,
+        "previous": 50279
+      }
+    ]
+  },
+  "plans": [
+    {
+      "label": "Enterprise",
+      "value": 53190,
+      "customers": 4
+    },
+    {
+      "label": "Business",
+      "value": 15936,
+      "customers": 7
+    },
+    {
+      "label": "Team",
+      "value": 2628,
+      "customers": 7
+    },
+    {
+      "label": "Starter",
+      "value": 98,
+      "customers": 2
+    }
+  ],
+  "activity": [
+    {
+      "id": "a1",
+      "kind": "paid",
+      "text": "Kestrel Robotics paid",
+      "ref": "INV-2104",
+      "at": "2026-12-31T15:42Z"
+    },
+    {
+      "id": "a2",
+      "kind": "failed",
+      "text": "Payment failed for Meridian Grid",
+      "ref": "INV-2100",
+      "at": "2026-12-31T13:05Z"
+    },
+    {
+      "id": "a3",
+      "kind": "upgrade",
+      "text": "Saltmarsh Studio moved from Team to Business",
+      "ref": null,
+      "at": "2026-12-31T10:18Z"
+    },
+    {
+      "id": "a4",
+      "kind": "sent",
+      "text": "Idris Okafor sent",
+      "ref": "INV-2097",
+      "at": "2026-12-30T16:51Z"
+    },
+    {
+      "id": "a5",
+      "kind": "trial",
+      "text": "Wren Architecture started a 14-day trial",
+      "ref": null,
+      "at": "2026-12-30T09:27Z"
+    },
+    {
+      "id": "a6",
+      "kind": "refunded",
+      "text": "Refund issued to Oakhollow Foods",
+      "ref": "INV-2094",
+      "at": "2026-12-29T11:40Z"
+    },
+    {
+      "id": "a7",
+      "kind": "churn",
+      "text": "Ironbridge Capital cancelled its Starter plan",
+      "ref": null,
+      "at": "2026-12-28T08:02Z"
+    }
+  ],
+  "topCustomers": [
+    {
+      "id": "cus_rs0",
+      "name": "Fernhill Logistics",
+      "domain": "fernhill.co",
+      "plan": "Enterprise",
+      "seats": 310,
+      "mrr": 16740,
+      "change": 6.2,
+      "spark": [14039, 14503, 14842, 15295, 15853, 16066, 16335, 16438, 16545, 16593, 16642, 16659]
+    },
+    {
+      "id": "cus_tu2",
+      "name": "Brightwater Health",
+      "domain": "brightwater.health",
+      "plan": "Enterprise",
+      "seats": 301,
+      "mrr": 16254,
+      "change": 0,
+      "spark": [13156, 14338, 15072, 15488, 15715, 15880, 16017, 16054, 16099, 16157, 16176, 16204]
+    },
+    {
+      "id": "cus_st1",
+      "name": "Orrin & Vale",
+      "domain": "orrinvale.com",
+      "plan": "Enterprise",
+      "seats": 253,
+      "mrr": 13662,
+      "change": 3.1,
+      "spark": [12004, 12636, 12921, 13188, 13362, 13442, 13505, 13553, 13578, 13594, 13617, 13624]
+    },
+    {
+      "id": "cus_uv3",
+      "name": "Kestrel Robotics",
+      "domain": "kestrel.dev",
+      "plan": "Enterprise",
+      "seats": 121,
+      "mrr": 6534,
+      "change": -1.8,
+      "spark": [5024, 5485, 5762, 6040, 6210, 6313, 6379, 6416, 6449, 6475, 6498, 6509]
+    },
+    {
+      "id": "cus_wx5",
+      "name": "Tallis Freight",
+      "domain": "tallisfreight.com",
+      "plan": "Business",
+      "seats": 107,
+      "mrr": 3424,
+      "change": 12.4,
+      "spark": [2943, 3121, 3231, 3275, 3298, 3333, 3356, 3371, 3383, 3397, 3404, 3409]
+    },
+    {
+      "id": "cus_yz7",
+      "name": "Meridian Grid",
+      "domain": "meridiangrid.io",
+      "plan": "Business",
+      "seats": 107,
+      "mrr": 3424,
+      "change": 0.9,
+      "spark": [2982, 3121, 3170, 3243, 3271, 3317, 3349, 3363, 3378, 3393, 3405, 3410]
+    },
+    {
+      "id": "cus_vw4",
+      "name": "Saltmarsh Studio",
+      "domain": "saltmarsh.studio",
+      "plan": "Business",
+      "seats": 78,
+      "mrr": 2496,
+      "change": 2.4,
+      "spark": [2166, 2294, 2351, 2400, 2415, 2445, 2454, 2468, 2473, 2477, 2483, 2486]
+    }
+  ]
+}

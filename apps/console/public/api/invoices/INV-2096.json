@@ -1,0 +1,56 @@
+{
+  "id": "INV-2096",
+  "customerId": "cus_13311",
+  "customer": "Coppice Energy",
+  "email": "billing@coppice.energy",
+  "plan": "Team",
+  "status": "open",
+  "amount": 343.2,
+  "currency": "USD",
+  "issued": "2026-12-27",
+  "due": "2027-01-10",
+  "paidAt": null,
+  "method": "Mastercard ending 5510",
+  "lines": [
+    {
+      "description": "Team plan, 7 seats",
+      "qty": 7,
+      "unit": 18
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 40,
+      "unit": 4
+    }
+  ],
+  "subtotal": 286,
+  "tax": 57.2,
+  "taxRate": 0.2,
+  "total": 343.2,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "108 Cedar Avenue, SE",
+  "owner": "Tomas Reyes",
+  "seats": 7,
+  "timeline": [
+    {
+      "at": "2026-12-28T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-12-27T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@coppice.energy."
+    },
+    {
+      "at": "2026-12-27T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Tomas Reyes."
+    }
+  ],
+  "payments": []
+}

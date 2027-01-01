@@ -1,0 +1,44 @@
+{
+  "id": "INV-2098",
+  "customerId": "cus_1119",
+  "customer": "Lumen Dental Group",
+  "email": "billing@lumendental.com",
+  "plan": "Business",
+  "status": "draft",
+  "amount": 1512,
+  "currency": "USD",
+  "issued": "2026-12-19",
+  "due": "2027-01-02",
+  "paidAt": null,
+  "method": "Visa ending 4242",
+  "lines": [
+    {
+      "description": "Business plan, 45 seats",
+      "qty": 45,
+      "unit": 32
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 18,
+      "unit": 4
+    }
+  ],
+  "subtotal": 1512,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 1512,
+  "po": "PO-90003",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "16 Cedar Avenue, US",
+  "owner": "Idris Okafor",
+  "seats": 45,
+  "timeline": [
+    {
+      "at": "2026-12-19T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Idris Okafor."
+    }
+  ],
+  "payments": []
+}

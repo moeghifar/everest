@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "biomejs.biome",
+    "astro-build.astro-vscode",
+    "Vue.volar",
+    "svelte.svelte-vscode"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "INV-2087",
+  "customerId": "cus_rs0",
+  "customer": "Fernhill Logistics",
+  "email": "billing@fernhill.co",
+  "plan": "Enterprise",
+  "status": "paid",
+  "amount": 20088,
+  "currency": "USD",
+  "issued": "2026-11-23",
+  "due": "2026-12-23",
+  "paidAt": "2026-11-25",
+  "method": "ACH transfer",
+  "lines": [
+    {
+      "description": "Enterprise plan, 310 seats",
+      "qty": 310,
+      "unit": 54
+    }
+  ],
+  "subtotal": 16740,
+  "tax": 3348,
+  "taxRate": 0.2,
+  "total": 20088,
+  "po": "PO-94473",
+  "notes": "Net 30. Thank you for renewing with us.",
+  "address": "59 Quay Side, DE",
+  "owner": "Maren Solvik",
+  "seats": 310,
+  "timeline": [
+    {
+      "at": "2026-11-25T10:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "ACH transfer, settled in full."
+    },
+    {
+      "at": "2026-11-24T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-23T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@fernhill.co."
+    },
+    {
+      "at": "2026-11-23T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Enterprise subscription by Maren Solvik."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-11-25T10:00Z",
+      "amount": 20088,
+      "method": "ACH transfer",
+      "status": "succeeded",
+      "ref": "pay_iaac"
+    }
+  ]
+}

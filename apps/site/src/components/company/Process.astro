@@ -1,0 +1,225 @@
+---
+import { company } from "../../data/company";
+import SectionHead from "./SectionHead.astro";
+
+const { process } = company;
+const { steps } = process;
+
+// The steps as a climb: an elevation profile through one station per step.
+// Stations sit at the centre of equal columns, so the list below lines up with them.
+const W = 1000;
+const H = 300;
+const peak = Math.max(...steps.map((step) => step.elevation));
+const stationX = (i: number) => (i + 0.5) / steps.length;
+const ease = (t: number) => t * t * (3 - 2 * t);
+
+function elevation(x: number) {
+  const f = x * steps.length - 0.5;
+  const i = Math.floor(f);
+  const from = steps[Math.max(0, Math.min(steps.length - 1, i))]?.elevation ?? 0;
+  const to = steps[Math.max(0, Math.min(steps.length - 1, i + 1))]?.elevation ?? 0;
+  const base = from + (to - from) * ease(f - i);
+  // Fall away on both sides of the route, and roughen the line between stations.
+  const before = f < 0 ? f * 0.5 * from : 0;
+  const after = f > steps.length - 1 ? (f - steps.length + 1) * -0.9 * peak : 0;
+  const rough =
+    Math.sin(f * Math.PI) ** 2 * (Math.sin(x * 61) + Math.sin(x * 137 + 2)) * 0.018 * peak;
+  return base + before + after + rough;
+}
+
+const y = (metres: number) => H - (metres / peak) * H * 0.86;
+const line = Array.from({ length: 121 }, (_, k) => {
+  const x = k / 120;
+  return `${Math.round(x * W)} ${Math.round(y(elevation(x)))}`;
+}).join("L");
+const metres = (value: number) => `${value.toLocaleString("en-GB")} m`;
+---
+
+<section id="process" class="l-section" aria-labelledby="process-title">
+  <div class="wrap">
+    <SectionHead id="process-title" title={process.title} lede={process.lede} />
+    <div class="climb">
+      <div class="profile" aria-hidden="true">
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+          <path class="ground" d={`M${line}L${W} ${H}L0 ${H}Z`}></path>
+          {steps.map((step, i) => (
+            <path class="drop" d={`M${stationX(i) * W} ${y(step.elevation)}V${H}`} />
+          ))}
+          <path class="line" d={`M${line}`} pathLength="1"></path>
+        </svg>
+        {steps.map((step, i) => (
+          <span
+            class="station"
+            style={`--x: ${stationX(i) * 100}%; --y: ${(y(step.elevation) / H) * 100}%; --i: ${i}`}
+          >
+            <span>{metres(step.elevation)}</span>
+          </span>
+        ))}
+      </div>
+      <ol>
+        {steps.map(({ name, when, text }) => (
+          <li>
+            <p class="when">{when}</p>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.climb {
+  container-type: inline-size;
+}
+
+.profile {
+  position: relative;
+  block-size: calc(var(--space-9) * 1.9);
+  view-timeline-name: --climb;
+}
+
+svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.ground {
+  fill: var(--color-surface-raised);
+}
+
+.drop {
+  stroke: var(--color-border);
+  stroke-dasharray: 2 4;
+}
+
+.line {
+  stroke: var(--color-text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.station {
+  position: absolute;
+  inset-inline-start: var(--x);
+  inset-block-start: var(--y);
+  inline-size: var(--space-3);
+  aspect-ratio: 1;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-bg);
+  translate: -50% -50%;
+
+  & span {
+    position: absolute;
+    inset-block-end: calc(100% + var(--space-2));
+    inset-inline-start: 50%;
+    translate: -50%;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  &:last-of-type {
+    background: var(--color-accent);
+
+    & span {
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+  }
+}
+
+ol {
+  display: grid;
+  gap: var(--space-5);
+  margin-block-start: var(--space-6);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+li {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+  counter-increment: step;
+}
+
+.when {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+
+  &::before {
+    content: counter(step) ". ";
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+}
+
+h3 {
+  font-size: var(--text-2xl);
+  line-height: 1.05;
+}
+
+li p:last-child {
+  color: var(--color-text-muted);
+}
+
+@container (inline-size > 60rem) {
+  ol {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    margin-block-start: 0;
+  }
+
+  li {
+    padding: var(--space-5) var(--space-4) 0;
+    border-block-start-color: var(--color-text);
+    border-inline-start: 1px solid var(--color-border);
+    text-align: start;
+  }
+}
+
+/* Scrolling the section into view walks the route: the line is drawn and
+   each station appears as the line reaches it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .line {
+      stroke-dasharray: 1;
+      animation: walk linear both;
+      animation-timeline: --climb;
+      animation-range: cover 12% cover 50%;
+    }
+
+    .station {
+      animation: arrive linear both;
+      animation-timeline: --climb;
+      animation-range: cover calc(13% + var(--i) * 7.6%) cover calc(19% + var(--i) * 7.6%);
+    }
+  }
+}
+
+@keyframes walk {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+</style>

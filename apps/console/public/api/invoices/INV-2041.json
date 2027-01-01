@@ -1,0 +1,65 @@
+{
+  "id": "INV-2041",
+  "customerId": "cus_15513",
+  "customer": "Vantage Surveying",
+  "email": "billing@vantagesurvey.com",
+  "plan": "Team",
+  "status": "paid",
+  "amount": 180,
+  "currency": "USD",
+  "issued": "2026-09-29",
+  "due": "2026-10-13",
+  "paidAt": "2026-10-04",
+  "method": "Wire transfer",
+  "lines": [
+    {
+      "description": "Team plan, 10 seats",
+      "qty": 10,
+      "unit": 18
+    }
+  ],
+  "subtotal": 180,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 180,
+  "po": "PO-49821",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "199 Mill Lane, US",
+  "owner": "Idris Okafor",
+  "seats": 10,
+  "timeline": [
+    {
+      "at": "2026-10-04T12:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Wire transfer, settled in full."
+    },
+    {
+      "at": "2026-09-30T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-09-29T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@vantagesurvey.com."
+    },
+    {
+      "at": "2026-09-29T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-04T12:00Z",
+      "amount": 180,
+      "method": "Wire transfer",
+      "status": "succeeded",
+      "ref": "pay_5clo"
+    }
+  ]
+}

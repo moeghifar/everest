@@ -1,0 +1,70 @@
+{
+  "id": "INV-2033",
+  "customerId": "cus_1ff23",
+  "customer": "Ironbridge Capital",
+  "email": "billing@ironbridge.capital",
+  "plan": "Starter",
+  "status": "paid",
+  "amount": 339,
+  "currency": "USD",
+  "issued": "2026-09-27",
+  "due": "2026-10-11",
+  "paidAt": "2026-10-01",
+  "method": "Mastercard ending 5510",
+  "lines": [
+    {
+      "description": "Starter plan, workspace",
+      "qty": 1,
+      "unit": 49
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    }
+  ],
+  "subtotal": 339,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 339,
+  "po": "PO-89788",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "131 Harbour Road, SG",
+  "owner": "Tomas Reyes",
+  "seats": 5,
+  "timeline": [
+    {
+      "at": "2026-10-01T16:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Mastercard ending 5510, settled in full."
+    },
+    {
+      "at": "2026-09-28T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-09-27T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@ironbridge.capital."
+    },
+    {
+      "at": "2026-09-27T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Starter subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-01T16:00Z",
+      "amount": 339,
+      "method": "Mastercard ending 5510",
+      "status": "succeeded",
+      "ref": "pay_j06j"
+    }
+  ]
+}

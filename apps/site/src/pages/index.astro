@@ -1,0 +1,162 @@
+---
+import Contours from "../components/Contours.astro";
+import Layout from "../layouts/Layout.astro";
+
+const stack = [
+  ["Astro 7", "Pages and layouts. Static HTML by default; JavaScript ships only for islands."],
+  [
+    "Vue 3.6 Vapor, React 19, Solid 2, Svelte 5",
+    "One island each, to prove the wiring. Keep the one you use and delete the other three.",
+  ],
+  ["nanostores", "State shared between islands and apps. Framework-agnostic and under 1 kB."],
+  [
+    "Vite and Vue Router",
+    "The console: a client-rendered app for screens that are all interaction.",
+  ],
+  ["Plain CSS", "Cascade layers, tokens and themes. No preprocessor, no utility framework."],
+  ["TypeScript 6, Biome, Vitest", "Strict types, one linter and formatter, one test runner."],
+];
+
+const workspace = [
+  [
+    "apps/site",
+    "The Astro site you are reading. Pages, layouts, framework-free .astro components, and src/islands with one folder per framework.",
+  ],
+  [
+    "apps/console",
+    "A Vite single-page app. It imports the same tokens and the same stores as the site.",
+  ],
+  [
+    "packages/style",
+    "The design system: tokens.css, themes.css and five small layered files behind one import.",
+  ],
+  ["packages/stores", "Shared stores and helpers. The only place islands and apps meet."],
+  ["package.json", "pnpm workspaces, one lockfile. Scripts: dev, dev:console, build, verify."],
+];
+
+const rules = [
+  [
+    "Components read tokens.",
+    "No raw colour and no raw spacing outside tokens.css and themes.css. That is what lets a theme restyle everything from one block.",
+  ],
+  [
+    "Platform first.",
+    "Reach for details, dialog, popover and :has() before a script, and for a script before a framework. The theme picker on this site is a popover, six radios and about thirty lines of JavaScript.",
+  ],
+  [
+    "HTML by default.",
+    "A page is an .astro file. An island needs a reason, which is state or input, and a hydration directive chosen on purpose.",
+  ],
+  [
+    "Shared state lives in packages/stores.",
+    "Islands never import each other. They import a store, so any framework can sit next to any other.",
+  ],
+  [
+    "Few files, small files.",
+    "No abstraction with a single user and no code kept for later. A template is read more often than it is run.",
+  ],
+  [
+    "Verify before you commit.",
+    "pnpm verify runs lint, the rules check, typecheck, tests and the build. If it passes locally it passes in CI.",
+  ],
+];
+---
+
+<Layout
+  title="everest"
+  description="everest is a frontend base template: Astro pages, islands in four frameworks, one shared store, one token-driven stylesheet."
+>
+  <div class="hero">
+    <div class="stack" style="--gap: var(--space-5);">
+      <h1>A frontend template you copy and own.</h1>
+      <p class="lede">
+        Astro pages, islands in Vue, React, Solid and Svelte, one shared store and one token-driven
+        stylesheet. There is no generator and no CLI. Copy the repo, rename it, delete what you do
+        not use.
+      </p>
+      <p class="cluster">
+        <a class="button" href="/islands">See the islands</a>
+        <a class="button quiet" href="/styles">Open the styleguide</a>
+      </p>
+    </div>
+    <div class="map"><Contours /></div>
+  </div>
+
+  <section class="section" aria-labelledby="start">
+    <h2 id="start">Start</h2>
+    <div class="stack">
+      <pre><code>cp -r everest my-project && cd my-project
+pnpm install
+pnpm dev            # the site
+pnpm dev:console    # the console app
+pnpm verify         # lint, rules, typecheck, test, build</code></pre>
+      <p class="muted">
+        Node 22 or newer. Nothing is published to a registry, so nothing needs upgrading later.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stack">
+    <h2 id="stack">The stack</h2>
+    <dl class="defs">
+      {stack.map(([term, text]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="workspace">
+    <h2 id="workspace">The workspace</h2>
+    <dl class="defs">
+      {workspace.map(([path, text]) => (
+        <div>
+          <dt>
+            <code>{path}</code>
+          </dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="rules">
+    <h2 id="rules">The rules</h2>
+    <div>
+      {rules.map(([rule, why], i) => (
+        <details name="rules" open={i === 0}>
+          <summary>{rule}</summary>
+          <p>{why}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+.hero {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-7) var(--space-8);
+
+  @container (inline-size > 60rem) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* Narrow: a strip of map under the text. Wide: a square beside it. */
+.map {
+  aspect-ratio: 5 / 2;
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+
+  @container (inline-size > 60rem) {
+    aspect-ratio: 1;
+  }
+}
+</style>

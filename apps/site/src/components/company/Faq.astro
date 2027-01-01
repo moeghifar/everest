@@ -1,0 +1,134 @@
+---
+import { company } from "../../data/company";
+
+const { faq, cta } = company;
+---
+
+<section id="faq" class="l-section faq" aria-labelledby="faq-title">
+  <div class="wrap grid">
+    <header>
+      <h2 id="faq-title">{faq.title}</h2>
+      <p>{faq.lede}</p>
+      <a href={cta.href}>Ask a surveyor</a>
+    </header>
+    <div class="list">
+      {faq.items.map(([question, answer], i) => (
+        <details name="faq" open={i === 0}>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.faq {
+  padding-block-start: 0;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+
+  @container (inline-size > 60rem) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--space-8);
+    justify-content: space-between;
+  }
+}
+
+header {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+
+  @container (inline-size > 60rem) {
+    position: sticky;
+    inset-block-start: calc(var(--space-8) + var(--space-5));
+    align-self: start;
+  }
+
+  & p {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  & a {
+    font-weight: 650;
+  }
+}
+
+h2 {
+  font-size: calc(var(--text-4xl) * 0.7);
+  line-height: 1;
+}
+
+.list {
+  border-block-start: 1px solid var(--color-text);
+}
+
+summary {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-4);
+  font-size: var(--text-xl);
+  line-height: 1.25;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A plus that turns into a minus: two bars, one of which lies down. */
+  &::after {
+    content: "";
+    flex: none;
+    inline-size: var(--space-4);
+    aspect-ratio: 1;
+    background:
+      linear-gradient(var(--color-accent), var(--color-accent)) center / 100% 2px no-repeat,
+      linear-gradient(var(--color-accent), var(--color-accent)) center / 2px 100% no-repeat;
+    transition: rotate var(--duration-normal) var(--ease-out);
+  }
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
+details[open] summary::after {
+  background-size:
+    100% 2px,
+    2px 0;
+  rotate: 180deg;
+}
+
+details p {
+  padding-block-end: var(--space-5);
+  padding-inline-end: var(--space-7);
+}
+
+/* Where the browser can animate to height: auto, the answer slides open. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    details {
+      interpolate-size: allow-keywords;
+
+      &::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size var(--duration-normal) var(--ease-out),
+          content-visibility var(--duration-normal) allow-discrete;
+      }
+
+      &[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+}
+</style>

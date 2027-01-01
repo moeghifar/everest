@@ -1,0 +1,153 @@
+---
+import { company } from "../../data/company";
+
+const { testimonials } = company;
+---
+
+<section class="l-section quotes" aria-labelledby="quotes-title">
+  <div class="wrap">
+    <h2 id="quotes-title">{testimonials.title}</h2>
+    <!-- A native carousel: scroll-snap everywhere, markers and buttons where CSS provides them. -->
+    <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be reachable by keyboard -->
+    <ul tabindex="0" aria-label="Client testimonials">
+      {testimonials.items.map(({ quote, name, role }) => (
+        <li>
+          <figure>
+            <blockquote>
+              <p>“{quote}”</p>
+            </blockquote>
+            <figcaption>
+              <strong>{name}</strong>
+              <span>{role}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+.quotes {
+  background: var(--color-surface-raised);
+}
+
+h2 {
+  margin-block-end: var(--space-6);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  line-height: var(--leading);
+}
+
+ul {
+  display: grid;
+  grid-auto-columns: min(88%, 52rem);
+  grid-auto-flow: column;
+  gap: var(--space-8);
+  padding: 0;
+  padding-block-end: var(--space-5);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--color-border) transparent;
+  scrollbar-width: thin;
+}
+
+li {
+  max-inline-size: none;
+  scroll-snap-align: start;
+}
+
+figure {
+  display: grid;
+  gap: var(--space-6);
+}
+
+blockquote p {
+  max-inline-size: none;
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+figcaption {
+  display: grid;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--color-accent);
+
+  & span {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+}
+
+@supports (scroll-marker-group: after) {
+  ul {
+    scroll-marker-group: after;
+    scrollbar-width: none;
+
+    &::scroll-marker-group {
+      display: flex;
+      gap: var(--space-2);
+      margin-block-start: var(--space-5);
+    }
+
+    &::scroll-button(inline-start),
+    &::scroll-button(inline-end) {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-end: 0;
+      inline-size: 2.75rem;
+      aspect-ratio: 1;
+      border: 1px solid var(--color-border);
+      border-radius: 50%;
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-size: var(--text-lg);
+      cursor: pointer;
+    }
+
+    &::scroll-button(inline-start) {
+      content: "\2190" / "Previous quote";
+      inset-inline-end: calc(2.75rem + var(--space-2));
+    }
+
+    &::scroll-button(inline-end) {
+      content: "\2192" / "Next quote";
+    }
+
+    &::scroll-button(*):disabled {
+      color: var(--color-border);
+      cursor: default;
+    }
+
+    &::scroll-button(*):focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  li::scroll-marker {
+    content: "";
+    inline-size: var(--space-7);
+    block-size: var(--space-1);
+    border-radius: var(--radius-sm);
+    background: var(--color-border);
+  }
+
+  li::scroll-marker:target-current {
+    background: var(--color-accent);
+  }
+
+  .wrap {
+    position: relative;
+  }
+}
+</style>

@@ -1,0 +1,60 @@
+/* A ledger, not a row of tiles: one line per figure, the number on the left. */
+.stats {
+  display: grid;
+  container-type: inline-size;
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-1) var(--space-6);
+  padding-block: var(--space-5);
+  border-block-start: 1px solid var(--color-border);
+
+  @container (inline-size > 36rem) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: end;
+  }
+}
+
+.stat dt {
+  align-self: end;
+  font-size: var(--text-lg);
+  font-weight: 650;
+}
+
+.figure {
+  grid-row: 1 / span 2;
+  font-family: var(--font-display);
+  font-size: calc(var(--text-4xl) * 0.88);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--display-tracking);
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.unit {
+  color: var(--color-text-muted);
+  font-size: 0.42em;
+}
+
+.note {
+  grid-column: -2;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@container (inline-size <= 36rem) {
+  .figure {
+    grid-row: auto;
+  }
+
+  .stat dt {
+    order: 1;
+  }
+
+  .note {
+    order: 2;
+  }
+}

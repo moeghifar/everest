@@ -1,0 +1,47 @@
+[
+  {
+    "id": "n1",
+    "kind": "failed",
+    "title": "Payment failed",
+    "body": "Meridian Grid's card was declined for the second time.",
+    "at": "2026-12-31T13:05Z",
+    "unread": true,
+    "to": "/invoices/INV-2100"
+  },
+  {
+    "id": "n2",
+    "kind": "paid",
+    "title": "Large payment received",
+    "body": "Kestrel Robotics settled its December invoice.",
+    "at": "2026-12-31T15:42Z",
+    "unread": true,
+    "to": "/invoices/INV-2104"
+  },
+  {
+    "id": "n3",
+    "kind": "trial",
+    "title": "Trial ends in 3 days",
+    "body": "Sundial Hospitality has not added a payment method.",
+    "at": "2026-12-30T08:00Z",
+    "unread": true,
+    "to": "/customers"
+  },
+  {
+    "id": "n4",
+    "kind": "export",
+    "title": "Export ready",
+    "body": "Q4 revenue recognition report finished.",
+    "at": "2026-12-29T17:20Z",
+    "unread": false,
+    "to": "/analytics"
+  },
+  {
+    "id": "n5",
+    "kind": "refunded",
+    "title": "Refund completed",
+    "body": "Oakhollow Foods was refunded in full.",
+    "at": "2026-12-29T11:40Z",
+    "unread": false,
+    "to": "/invoices"
+  }
+]

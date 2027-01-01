@@ -1,0 +1,70 @@
+{
+  "id": "INV-2078",
+  "customerId": "cus_1119",
+  "customer": "Lumen Dental Group",
+  "email": "billing@lumendental.com",
+  "plan": "Business",
+  "status": "paid",
+  "amount": 1492,
+  "currency": "USD",
+  "issued": "2026-11-29",
+  "due": "2026-12-13",
+  "paidAt": "2026-12-08",
+  "method": "Mastercard ending 5510",
+  "lines": [
+    {
+      "description": "Business plan, 45 seats",
+      "qty": 45,
+      "unit": 32
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 13,
+      "unit": 4
+    }
+  ],
+  "subtotal": 1492,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 1492,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "130 Cedar Avenue, US",
+  "owner": "Idris Okafor",
+  "seats": 45,
+  "timeline": [
+    {
+      "at": "2026-12-08T15:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Mastercard ending 5510, settled in full."
+    },
+    {
+      "at": "2026-11-30T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-29T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@lumendental.com."
+    },
+    {
+      "at": "2026-11-29T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-12-08T15:00Z",
+      "amount": 1492,
+      "method": "Mastercard ending 5510",
+      "status": "succeeded",
+      "ref": "pay_e6jn"
+    }
+  ]
+}

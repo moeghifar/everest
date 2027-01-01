@@ -1,0 +1,37 @@
+---
+import { company } from "../../data/company";
+import WorkFilter from "../svelte/WorkFilter.svelte";
+import SectionHead from "./SectionHead.astro";
+import Terrain from "./Terrain.astro";
+
+const { work } = company;
+// The island gets the words as props and each map as a named slot, so the
+// drawings stay server HTML and are not shipped a second time as data.
+const items = work.items.map(({ seed: _seed, route: _route, ...words }) => words);
+---
+
+<section id="work" class="l-section work" aria-labelledby="work-title">
+  <div class="wrap">
+    <SectionHead id="work-title" title={work.title} lede={work.lede} />
+    <WorkFilter client:visible {items} all={work.all}>
+      {work.items.map(({ id, seed, route }, i) => (
+        <Terrain
+          slot={id}
+          {seed}
+          {route}
+          width={800}
+          height={440}
+          cols={30}
+          levels={9}
+          summit={[0.3 + ((i * 37) % 50) / 100, 0.3 + ((i * 23) % 40) / 100]}
+        />
+      ))}
+    </WorkFilter>
+  </div>
+</section>
+
+<style>
+.work {
+  background: var(--color-surface-raised);
+}
+</style>

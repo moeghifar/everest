@@ -1,0 +1,29 @@
+{
+  "name": "everest",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @repo/site dev",
+    "dev:console": "pnpm --filter @repo/console dev",
+    "build": "pnpm -r --if-present run build",
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "rules": "node scripts/check-rules.mjs",
+    "test": "vitest run --exclude \"e2e/**\"",
+    "verify": "pnpm lint && pnpm rules && pnpm typecheck && pnpm test && pnpm build",
+    "prepare": "node -e \"try{require('node:child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\"",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "^1.66.1",
+    "typescript": "^6.0.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.31.0"
+}

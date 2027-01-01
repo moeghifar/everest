@@ -1,0 +1,51 @@
+{
+  "id": "INV-2105",
+  "customerId": "cus_tu2",
+  "customer": "Brightwater Health",
+  "email": "billing@brightwater.health",
+  "plan": "Enterprise",
+  "status": "open",
+  "amount": 16254,
+  "currency": "USD",
+  "issued": "2026-12-23",
+  "due": "2027-01-22",
+  "paidAt": null,
+  "method": "ACH transfer",
+  "lines": [
+    {
+      "description": "Enterprise plan, 301 seats",
+      "qty": 301,
+      "unit": 54
+    }
+  ],
+  "subtotal": 16254,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 16254,
+  "po": null,
+  "notes": "Net 30. Thank you for renewing with us.",
+  "address": "22 Harbour Road, US",
+  "owner": "Chloe Bertrand",
+  "seats": 301,
+  "timeline": [
+    {
+      "at": "2026-12-24T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-12-23T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@brightwater.health."
+    },
+    {
+      "at": "2026-12-23T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Enterprise subscription by Chloe Bertrand."
+    }
+  ],
+  "payments": []
+}

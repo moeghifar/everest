@@ -1,0 +1,70 @@
+{
+  "id": "INV-2088",
+  "customerId": "cus_1dd21",
+  "customer": "Pallas Biotech",
+  "email": "billing@pallasbio.com",
+  "plan": "Starter",
+  "status": "paid",
+  "amount": 406.8,
+  "currency": "USD",
+  "issued": "2026-12-09",
+  "due": "2026-12-23",
+  "paidAt": "2026-12-18",
+  "method": "Amex ending 1007",
+  "lines": [
+    {
+      "description": "Starter plan, workspace",
+      "qty": 1,
+      "unit": 49
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    }
+  ],
+  "subtotal": 339,
+  "tax": 67.8,
+  "taxRate": 0.2,
+  "total": 406.8,
+  "po": "PO-54469",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "141 Linden Way, CH",
+  "owner": "Idris Okafor",
+  "seats": 1,
+  "timeline": [
+    {
+      "at": "2026-12-18T15:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Amex ending 1007, settled in full."
+    },
+    {
+      "at": "2026-12-10T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-12-09T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@pallasbio.com."
+    },
+    {
+      "at": "2026-12-09T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Starter subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-12-18T15:00Z",
+      "amount": 406.8,
+      "method": "Amex ending 1007",
+      "status": "succeeded",
+      "ref": "pay_ee6q"
+    }
+  ]
+}

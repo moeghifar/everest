@@ -1,0 +1,13 @@
+{
+  "name": "@repo/style",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./style.css",
+    "./*.css": "./*.css"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.2",
+    "@fontsource-variable/newsreader": "^6.0.3"
+  }
+}

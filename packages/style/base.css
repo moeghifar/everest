@@ -1,0 +1,136 @@
+/* Cross-document view transitions: no router, no JS, plain page loads. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@layer base {
+  /* Every themed or schemed subtree repaints itself from its own tokens. */
+  :root,
+  [data-theme],
+  [data-scheme] {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading);
+    accent-color: var(--color-accent);
+  }
+
+  :root {
+    font-size: 100%;
+    scroll-padding-block-start: var(--space-6);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-block-size: 100svb;
+    font-size: var(--text-base);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-stretch: var(--display-stretch);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-4xl);
+    line-height: 0.95;
+  }
+
+  h2 {
+    font-size: var(--text-3xl);
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+
+  p,
+  li,
+  dd {
+    max-inline-size: var(--measure);
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-thickness: 0.12em;
+    }
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  :not(pre) > code {
+    padding: 0.1em 0.35em;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-raised);
+  }
+
+  pre {
+    padding: var(--space-4);
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    tab-size: 2;
+  }
+
+  details {
+    border-block-end: 1px solid var(--color-border);
+
+    & > :not(summary) {
+      padding-block-end: var(--space-4);
+      color: var(--color-text-muted);
+    }
+  }
+
+  summary {
+    padding-block: var(--space-3);
+    font-weight: 650;
+    cursor: pointer;
+
+    &::marker {
+      color: var(--color-accent);
+    }
+  }
+
+  fieldset {
+    padding: 0;
+    border: 0;
+  }
+
+  hr {
+    border: 0;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+}

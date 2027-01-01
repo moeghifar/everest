@@ -1,0 +1,71 @@
+{
+  "id": "INV-2086",
+  "customerId": "cus_st1",
+  "customer": "Orrin & Vale",
+  "email": "billing@orrinvale.com",
+  "plan": "Enterprise",
+  "status": "overdue",
+  "amount": 16394.4,
+  "currency": "USD",
+  "issued": "2026-11-28",
+  "due": "2026-12-28",
+  "paidAt": null,
+  "method": "SEPA debit",
+  "lines": [
+    {
+      "description": "Enterprise plan, 253 seats",
+      "qty": 253,
+      "unit": 54
+    }
+  ],
+  "subtotal": 13662,
+  "tax": 2732.4,
+  "taxRate": 0.2,
+  "total": 16394.4,
+  "po": null,
+  "notes": "Net 30. Thank you for renewing with us.",
+  "address": "234 Mill Lane, GB",
+  "owner": "Idris Okafor",
+  "seats": 253,
+  "timeline": [
+    {
+      "at": "2026-12-31T10:00Z",
+      "kind": "reminder",
+      "title": "Reminder sent",
+      "detail": "First dunning email, retry scheduled in 3 days."
+    },
+    {
+      "at": "2026-12-28T10:00Z",
+      "kind": "failed",
+      "title": "Payment failed",
+      "detail": "SEPA debit was declined: insufficient funds."
+    },
+    {
+      "at": "2026-11-29T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-28T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@orrinvale.com."
+    },
+    {
+      "at": "2026-11-28T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Enterprise subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-12-28T10:00Z",
+      "amount": 16394.4,
+      "method": "SEPA debit",
+      "status": "failed",
+      "ref": "pay_bmxv"
+    }
+  ]
+}

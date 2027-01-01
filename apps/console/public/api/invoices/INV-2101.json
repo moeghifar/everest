@@ -1,0 +1,49 @@
+{
+  "id": "INV-2101",
+  "customerId": "cus_xy6",
+  "customer": "Quillon Legal",
+  "email": "billing@quillon.law",
+  "plan": "Business",
+  "status": "draft",
+  "amount": 3264,
+  "currency": "USD",
+  "issued": "2026-12-30",
+  "due": "2027-01-13",
+  "paidAt": null,
+  "method": "Wire transfer",
+  "lines": [
+    {
+      "description": "Business plan, 45 seats",
+      "qty": 45,
+      "unit": 32
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 20,
+      "unit": 4
+    },
+    {
+      "description": "Onboarding workshop",
+      "qty": 1,
+      "unit": 1200
+    }
+  ],
+  "subtotal": 2720,
+  "tax": 544,
+  "taxRate": 0.2,
+  "total": 3264,
+  "po": "PO-44289",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "140 Linden Way, GB",
+  "owner": "Chloe Bertrand",
+  "seats": 45,
+  "timeline": [
+    {
+      "at": "2026-12-30T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Chloe Bertrand."
+    }
+  ],
+  "payments": []
+}

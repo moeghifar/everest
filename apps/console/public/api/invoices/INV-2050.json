@@ -1,0 +1,75 @@
+{
+  "id": "INV-2050",
+  "customerId": "cus_uv3",
+  "customer": "Kestrel Robotics",
+  "email": "billing@kestrel.dev",
+  "plan": "Enterprise",
+  "status": "paid",
+  "amount": 6916,
+  "currency": "USD",
+  "issued": "2026-10-01",
+  "due": "2026-10-31",
+  "paidAt": "2026-10-09",
+  "method": "Amex ending 1007",
+  "lines": [
+    {
+      "description": "Enterprise plan, 121 seats",
+      "qty": 121,
+      "unit": 54
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 23,
+      "unit": 4
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    }
+  ],
+  "subtotal": 6916,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 6916,
+  "po": "PO-20855",
+  "notes": "Net 30. Thank you for renewing with us.",
+  "address": "149 Quay Side, US",
+  "owner": "Tomas Reyes",
+  "seats": 121,
+  "timeline": [
+    {
+      "at": "2026-10-09T15:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Amex ending 1007, settled in full."
+    },
+    {
+      "at": "2026-10-02T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-01T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@kestrel.dev."
+    },
+    {
+      "at": "2026-10-01T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Enterprise subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-09T15:00Z",
+      "amount": 6916,
+      "method": "Amex ending 1007",
+      "status": "succeeded",
+      "ref": "pay_d98b"
+    }
+  ]
+}

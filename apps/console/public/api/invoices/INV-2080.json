@@ -1,0 +1,81 @@
+{
+  "id": "INV-2080",
+  "customerId": "cus_yz7",
+  "customer": "Meridian Grid",
+  "email": "billing@meridiangrid.io",
+  "plan": "Business",
+  "status": "overdue",
+  "amount": 3766,
+  "currency": "USD",
+  "issued": "2026-11-08",
+  "due": "2026-11-22",
+  "paidAt": null,
+  "method": "Wire transfer",
+  "lines": [
+    {
+      "description": "Business plan, 107 seats",
+      "qty": 107,
+      "unit": 32
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 13,
+      "unit": 4
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    }
+  ],
+  "subtotal": 3766,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 3766,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "9 Mill Lane, AU",
+  "owner": "Tomas Reyes",
+  "seats": 107,
+  "timeline": [
+    {
+      "at": "2026-11-25T10:00Z",
+      "kind": "reminder",
+      "title": "Reminder sent",
+      "detail": "First dunning email, retry scheduled in 3 days."
+    },
+    {
+      "at": "2026-11-22T10:00Z",
+      "kind": "failed",
+      "title": "Payment failed",
+      "detail": "Wire transfer was declined: insufficient funds."
+    },
+    {
+      "at": "2026-11-09T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-08T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@meridiangrid.io."
+    },
+    {
+      "at": "2026-11-08T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-11-22T10:00Z",
+      "amount": 3766,
+      "method": "Wire transfer",
+      "status": "failed",
+      "ref": "pay_ho1a"
+    }
+  ]
+}

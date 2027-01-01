@@ -1,0 +1,65 @@
+{
+  "id": "INV-2074",
+  "customerId": "cus_19917",
+  "customer": "Greywether Press",
+  "email": "billing@greywether.com",
+  "plan": "Team",
+  "status": "paid",
+  "amount": 540,
+  "currency": "USD",
+  "issued": "2026-11-11",
+  "due": "2026-11-25",
+  "paidAt": "2026-11-11",
+  "method": "Mastercard ending 5510",
+  "lines": [
+    {
+      "description": "Team plan, 25 seats",
+      "qty": 25,
+      "unit": 18
+    }
+  ],
+  "subtotal": 450,
+  "tax": 90,
+  "taxRate": 0.2,
+  "total": 540,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "153 Linden Way, GB",
+  "owner": "Idris Okafor",
+  "seats": 25,
+  "timeline": [
+    {
+      "at": "2026-11-11T09:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Mastercard ending 5510, settled in full."
+    },
+    {
+      "at": "2026-11-12T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-11T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@greywether.com."
+    },
+    {
+      "at": "2026-11-11T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-11-11T09:00Z",
+      "amount": 540,
+      "method": "Mastercard ending 5510",
+      "status": "succeeded",
+      "ref": "pay_74jt"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**", "!**/dist", "!**/.astro", "!**/node_modules", "!pnpm-lock.yaml"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "linter": {
+    "domains": {
+      "react": "none",
+      "solid": "none",
+      "vue": "none",
+      "svelte": "none",
+      "astro": "none"
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/site/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@repo/console": "An app never imports another app. Move shared code into a package (AGENTS.md rule 1)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/console/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@repo/site": "An app never imports another app. Move shared code into a package (AGENTS.md rule 1)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@repo/site": "A package never imports an app (AGENTS.md rule 1).",
+                  "@repo/console": "A package never imports an app (AGENTS.md rule 1)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/stores/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@repo/site": "A package never imports an app (AGENTS.md rule 1).",
+                  "@repo/console": "A package never imports an app (AGENTS.md rule 1).",
+                  "@repo/style": "packages/stores and packages/style do not import each other (AGENTS.md rule 2).",
+                  "vue": "packages/stores is framework-agnostic (AGENTS.md rule 2).",
+                  "react": "packages/stores is framework-agnostic (AGENTS.md rule 2).",
+                  "react-dom": "packages/stores is framework-agnostic (AGENTS.md rule 2).",
+                  "solid-js": "packages/stores is framework-agnostic (AGENTS.md rule 2).",
+                  "@solidjs/web": "packages/stores is framework-agnostic (AGENTS.md rule 2).",
+                  "svelte": "packages/stores is framework-agnostic (AGENTS.md rule 2).",
+                  "astro": "packages/stores is framework-agnostic (AGENTS.md rule 2)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/components/react/**"],
+      "linter": {
+        "domains": {
+          "react": "recommended"
+        },
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@repo/console": "An app never imports another app. Move shared code into a package (AGENTS.md rule 1)."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/solid/**",
+                      "**/vue/**",
+                      "**/svelte/**",
+                      "**/components/solid/**",
+                      "**/components/vue/**",
+                      "**/components/svelte/**"
+                    ],
+                    "message": "An island never imports another framework's island; share state through @repo/stores (AGENTS.md rule 3)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/components/solid/**"],
+      "linter": {
+        "domains": {
+          "solid": "recommended"
+        },
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@repo/console": "An app never imports another app. Move shared code into a package (AGENTS.md rule 1)."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/react/**",
+                      "**/vue/**",
+                      "**/svelte/**",
+                      "**/components/react/**",
+                      "**/components/vue/**",
+                      "**/components/svelte/**"
+                    ],
+                    "message": "An island never imports another framework's island; share state through @repo/stores (AGENTS.md rule 3)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.vue"],
+      "linter": {
+        "domains": {
+          "vue": "recommended"
+        },
+        "rules": {
+          "style": {
+            "useVueMultiWordComponentNames": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.svelte"],
+      "linter": {
+        "domains": {
+          "svelte": "recommended"
+        }
+      }
+    },
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "domains": {
+          "astro": "recommended"
+        }
+      }
+    },
+    {
+      "includes": ["**/components/vue/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@repo/console": "An app never imports another app. Move shared code into a package (AGENTS.md rule 1)."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/react/**",
+                      "**/solid/**",
+                      "**/svelte/**",
+                      "**/components/react/**",
+                      "**/components/solid/**",
+                      "**/components/svelte/**"
+                    ],
+                    "message": "An island never imports another framework's island; share state through @repo/stores (AGENTS.md rule 3)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/components/svelte/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@repo/console": "An app never imports another app. Move shared code into a package (AGENTS.md rule 1)."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/react/**",
+                      "**/solid/**",
+                      "**/vue/**",
+                      "**/components/react/**",
+                      "**/components/solid/**",
+                      "**/components/vue/**"
+                    ],
+                    "message": "An island never imports another framework's island; share state through @repo/stores (AGENTS.md rule 3)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

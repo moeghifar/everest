@@ -1,0 +1,134 @@
+---
+import "@repo/style/style.css";
+import BaseHead from "../components/BaseHead.astro";
+import ThemePicker from "../components/ThemePicker.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, "") || "/";
+const nav = [
+  { href: "/", label: "Overview" },
+  { href: "/islands", label: "Islands" },
+  { href: "/styles", label: "Styles" },
+  { href: "/company/", label: "Landing page" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title === "everest" ? title : `${title} · everest`} {description} />
+  </head>
+  <body>
+    <a class="skip visually-hidden" href="#main">Skip to content</a>
+
+    <header>
+      <div class="wrap cluster">
+        <a class="wordmark" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16v16H4zM4 4l16 16M20 4 4 20"></path>
+          </svg>
+          everest
+        </a>
+        <nav aria-label="Main">
+          <ul class="cluster">
+            {nav.map(({ href, label }) => (
+              <li>
+                <a {href} aria-current={href === here ? "page" : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <ThemePicker />
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="muted">
+          everest is a frontend starter. Copy it, rename it, delete what you do not use.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+/* Scoped styles are unlayered, so they win over packages/style without a specificity fight. */
+.skip:focus {
+  position: fixed;
+  inset: var(--space-3) auto auto var(--space-3);
+  z-index: 1;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+header {
+  padding-block: var(--space-4);
+  view-transition-name: site-header;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-end: var(--space-4);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
+  text-decoration: none;
+
+  & svg {
+    inline-size: 0.8em;
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+  }
+}
+
+nav {
+  margin-inline-end: auto;
+
+  & a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+
+    &:hover,
+    &[aria-current] {
+      color: var(--color-text);
+    }
+
+    &[aria-current] {
+      text-decoration: underline;
+      text-decoration-color: var(--color-accent);
+      text-decoration-thickness: 0.14em;
+      text-underline-offset: 0.4em;
+    }
+  }
+}
+
+main {
+  padding-block-end: var(--space-8);
+}
+
+footer {
+  padding-block: var(--space-6);
+  border-block-start: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+</style>

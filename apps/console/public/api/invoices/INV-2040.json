@@ -1,0 +1,78 @@
+{
+  "id": "INV-2040",
+  "customerId": "cus_16614",
+  "customer": "Oakhollow Foods",
+  "email": "billing@oakhollow.com",
+  "plan": "Team",
+  "status": "refunded",
+  "amount": 378,
+  "currency": "USD",
+  "issued": "2026-09-13",
+  "due": "2026-09-27",
+  "paidAt": "2026-09-13",
+  "method": "Amex ending 1007",
+  "lines": [
+    {
+      "description": "Team plan, 21 seats",
+      "qty": 21,
+      "unit": 18
+    }
+  ],
+  "subtotal": 378,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 378,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "136 Station Street, US",
+  "owner": "Chloe Bertrand",
+  "seats": 21,
+  "timeline": [
+    {
+      "at": "2026-09-19T13:00Z",
+      "kind": "refunded",
+      "title": "Refund issued",
+      "detail": "Full refund after a duplicate charge report."
+    },
+    {
+      "at": "2026-09-13T13:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Amex ending 1007, settled in full."
+    },
+    {
+      "at": "2026-09-14T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-09-13T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@oakhollow.com."
+    },
+    {
+      "at": "2026-09-13T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Chloe Bertrand."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-09-13T13:00Z",
+      "amount": 378,
+      "method": "Amex ending 1007",
+      "status": "succeeded",
+      "ref": "pay_8bu9"
+    },
+    {
+      "at": "2026-09-19T13:00Z",
+      "amount": -378,
+      "method": "Amex ending 1007",
+      "status": "refunded",
+      "ref": "re_2jhr"
+    }
+  ]
+}

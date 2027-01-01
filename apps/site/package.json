@@ -1,0 +1,36 @@
+{
+  "name": "@repo/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check && vue-tsc --noEmit && svelte-check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.12",
+    "@astrojs/solid-js": "^8.0.1",
+    "@astrojs/svelte": "^9.1.7",
+    "@astrojs/vue": "^7.1.7",
+    "@nanostores/react": "^2.0.1",
+    "@nanostores/vue": "catalog:",
+    "@repo/stores": "workspace:*",
+    "@repo/style": "workspace:*",
+    "@solidjs/web": "^2.0.0",
+    "astro": "^7.5.7",
+    "nanostores": "catalog:",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "solid-js": "^2.0.6",
+    "svelte": "^5.64.0",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "svelte-check": "^4.8.2",
+    "vue-tsc": "^3.4.5"
+  }
+}

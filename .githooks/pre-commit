@@ -1,0 +1,10 @@
+#!/bin/sh
+# Fast checks before a commit: Biome on the staged files, then the repo rules.
+# `pnpm verify` and CI run everything.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+git diff --cached --name-only --diff-filter=ACMR -z |
+  xargs -0 -r pnpm exec biome ci --no-errors-on-unmatched --files-ignore-unknown=true
+
+node scripts/check-rules.mjs

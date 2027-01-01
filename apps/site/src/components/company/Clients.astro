@@ -1,0 +1,123 @@
+---
+import { company } from "../../data/company";
+
+const { clients } = company;
+
+// One small mark per wordmark, drawn on a 24 unit grid. The names come from the
+// data file; a seventh name reuses the first mark.
+// Placeholder marks: replace with real client logos.
+const marks = ["M4 4h16v16H4zM4 4l16 16M20 4 4 20"];
+---
+
+<section class="clients" aria-labelledby="clients-title">
+  <div class="wrap row">
+    <h2 id="clients-title">{clients.title}</h2>
+    <ul>
+      {clients.names.map((name, i) => (
+        <li data-style={i % 6}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={marks[i % marks.length]} />
+          </svg>
+          {name}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+.clients {
+  border-block: 1px solid var(--color-border);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+}
+
+h2 {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  line-height: var(--leading);
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  justify-content: space-between;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+svg {
+  flex: none;
+  inline-size: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Six wordmarks, six voices, from the three font stacks the tokens name. */
+[data-style="0"] {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+[data-style="1"] {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+[data-style="2"] {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-transform: lowercase;
+}
+
+[data-style="3"] {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 500;
+  font-stretch: 125%;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+[data-style="4"] {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+}
+
+[data-style="5"] {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: var(--text-xl);
+}
+</style>

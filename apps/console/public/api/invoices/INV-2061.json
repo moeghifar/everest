@@ -1,0 +1,65 @@
+{
+  "id": "INV-2061",
+  "customerId": "cus_13311",
+  "customer": "Coppice Energy",
+  "email": "billing@coppice.energy",
+  "plan": "Team",
+  "status": "paid",
+  "amount": 151.2,
+  "currency": "USD",
+  "issued": "2026-10-30",
+  "due": "2026-11-13",
+  "paidAt": "2026-11-04",
+  "method": "Visa ending 4242",
+  "lines": [
+    {
+      "description": "Team plan, 7 seats",
+      "qty": 7,
+      "unit": 18
+    }
+  ],
+  "subtotal": 126,
+  "tax": 25.2,
+  "taxRate": 0.2,
+  "total": 151.2,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "121 Mill Lane, SE",
+  "owner": "Tomas Reyes",
+  "seats": 7,
+  "timeline": [
+    {
+      "at": "2026-11-04T09:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Visa ending 4242, settled in full."
+    },
+    {
+      "at": "2026-10-31T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-30T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@coppice.energy."
+    },
+    {
+      "at": "2026-10-30T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-11-04T09:00Z",
+      "amount": 151.2,
+      "method": "Visa ending 4242",
+      "status": "succeeded",
+      "ref": "pay_b5ed"
+    }
+  ]
+}

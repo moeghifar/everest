@@ -1,0 +1,71 @@
+{
+  "id": "INV-2072",
+  "customerId": "cus_1dd21",
+  "customer": "Pallas Biotech",
+  "email": "billing@pallasbio.com",
+  "plan": "Starter",
+  "status": "overdue",
+  "amount": 58.8,
+  "currency": "USD",
+  "issued": "2026-11-26",
+  "due": "2026-12-10",
+  "paidAt": null,
+  "method": "Amex ending 1007",
+  "lines": [
+    {
+      "description": "Starter plan, workspace",
+      "qty": 1,
+      "unit": 49
+    }
+  ],
+  "subtotal": 49,
+  "tax": 9.8,
+  "taxRate": 0.2,
+  "total": 58.8,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "214 Quay Side, CH",
+  "owner": "Idris Okafor",
+  "seats": 1,
+  "timeline": [
+    {
+      "at": "2026-12-13T10:00Z",
+      "kind": "reminder",
+      "title": "Reminder sent",
+      "detail": "First dunning email, retry scheduled in 3 days."
+    },
+    {
+      "at": "2026-12-10T10:00Z",
+      "kind": "failed",
+      "title": "Payment failed",
+      "detail": "Amex ending 1007 was declined: insufficient funds."
+    },
+    {
+      "at": "2026-11-27T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-26T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@pallasbio.com."
+    },
+    {
+      "at": "2026-11-26T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Starter subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-12-10T10:00Z",
+      "amount": 58.8,
+      "method": "Amex ending 1007",
+      "status": "failed",
+      "ref": "pay_bkyw"
+    }
+  ]
+}

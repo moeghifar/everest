@@ -1,0 +1,331 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const themes = [
+  {
+    id: "ridge",
+    text: "The default. A grotesque set condensed and heavy for display, tight corners, raspberry accent.",
+  },
+  {
+    id: "treeline",
+    text: "A reading theme. Serif throughout, larger text, more room, soft corners, pine green.",
+  },
+  {
+    id: "glacier",
+    text: "An instrument panel. Monospace display, smaller text, dense, square, no shadows.",
+  },
+];
+const colors = [
+  "bg",
+  "surface",
+  "surface-raised",
+  "border",
+  "text-muted",
+  "text",
+  "accent-soft",
+  "accent",
+];
+const sizes = ["5xl", "4xl", "3xl", "2xl", "xl", "lg", "base", "sm"];
+const spaces = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const radii = ["sm", "md", "lg"];
+
+const layers = [
+  ["reset", "reset.css", "Box sizing, margins, form fonts. Thirty lines."],
+  [
+    "tokens",
+    "tokens.css, themes.css",
+    "Custom properties only. The default values, then one block per theme.",
+  ],
+  ["base", "base.css", "Bare elements: headings, links, code, focus rings, reduced motion."],
+  [
+    "layout",
+    "layout.css",
+    "Primitives that arrange children: wrap, stack, cluster, grid, section.",
+  ],
+  [
+    "components",
+    "components.css",
+    "The few shared pieces: button, card, tag, defs, segmented, popover.",
+  ],
+  ["utilities", "utilities.css", "Single-purpose overrides. Last layer, so they always apply."],
+  [
+    "unlayered",
+    "<style> in a component",
+    "Scoped styles are not in a layer, so they beat all of the above at any specificity.",
+  ],
+];
+
+const strategies = [
+  [
+    "Global, layered",
+    "packages/style. Tokens, elements and shared classes. Imported once by each app.",
+  ],
+  [
+    "Scoped <style>",
+    ".astro, .vue and .svelte files. The compiler scopes the selectors; write plain class names and read tokens.",
+  ],
+  [
+    "CSS Modules",
+    "React and Solid islands. Counter.module.css next to Counter.tsx; class names are hashed at build time.",
+  ],
+];
+---
+
+<Layout
+  title="Styles"
+  description="The everest styleguide: tokens, type scale, three themes in light and dark, and where each kind of style lives."
+>
+  <div class="stack intro" style="--gap: var(--space-5);">
+    <h1>One stylesheet, three themes.</h1>
+    <p class="lede">
+      Every value on this site is a custom property. A theme is one block that reassigns those
+      properties, and a colour scheme is one <code>color-scheme</code> declaration. Nothing below is
+      a screenshot; it is the live CSS.
+    </p>
+  </div>
+
+  <section class="section" aria-labelledby="themes">
+    <div class="stack">
+      <h2 id="themes">Themes</h2>
+      <p class="muted">
+        Each theme, in both schemes, rendered by putting <code>data-theme</code> and
+        <code>data-scheme</code> on a plain element.
+      </p>
+    </div>
+    <theme-picker class="stack" style="--gap: var(--space-5)">
+      {themes.map(({ id, text }) => (
+        <article class="theme" data-theme={id}>
+          {["light", "dark"].map((scheme) => (
+            <div class="stack" data-scheme={scheme}>
+              <h3>
+                {id}, {scheme}
+              </h3>
+              <p>{text}</p>
+              <p class="cluster">
+                <button type="button" class="button" name="theme" value={id}>
+                  Use {id}
+                </button>
+                <a href="#tokens">Jump to tokens</a>
+                <code>--color-accent</code>
+              </p>
+            </div>
+          ))}
+        </article>
+      ))}
+    </theme-picker>
+  </section>
+
+  <section class="section" aria-labelledby="tokens">
+    <div class="stack">
+      <h2 id="tokens">Tokens</h2>
+      <p class="muted">
+        The contract in <code>tokens.css</code>. Switch theme and watch these change.
+      </p>
+    </div>
+    <div class="stack" style="--gap: var(--space-6);">
+      <div class="stack">
+        <h3>Colour</h3>
+        <ul class="grid" style="--min: 9rem; --gap: var(--space-3);">
+          {colors.map((name) => (
+            <li class="stack" style="--gap: var(--space-1)">
+              <span class="swatch" style={`background: var(--color-${name})`} />
+              <code>--color-{name}</code>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="stack">
+        <h3>Type</h3>
+        <ul class="stack">
+          {sizes.map((name) => (
+            <li class="specimen">
+              <code>--text-{name}</code>
+              <span class="display" style={`font-size: var(--text-${name})`}>
+                Above the treeline
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p>
+          Headings use <code>--font-display</code>; this paragraph uses <code>--font-body</code>.
+          Sizes from
+          <code>--text-lg</code> up are fluid: each is a <code>clamp()</code> between a phone and a
+          desktop value, so there are no type breakpoints.
+        </p>
+      </div>
+
+      <div class="stack">
+        <h3>Space</h3>
+        <ul class="stack" style="--gap: var(--space-2);">
+          {spaces.map((n) => (
+            <li class="specimen">
+              <code>--space-{n}</code>
+              <span class="bar" style={`inline-size: var(--space-${n})`} />
+            </li>
+          ))}
+        </ul>
+        <p>
+          Every step is multiplied by <code>--density</code>, which is the one number a theme
+          changes.
+        </p>
+      </div>
+
+      <div class="stack">
+        <h3>Radius</h3>
+        <ul class="cluster" style="--gap: var(--space-5);">
+          {radii.map((name) => (
+            <li class="stack" style="--gap: var(--space-1)">
+              <span class="corner" style={`border-start-start-radius: var(--radius-${name})`} />
+              <code>--radius-{name}</code>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="layers">
+    <div class="stack">
+      <h2 id="layers">Layers</h2>
+      <p class="muted">
+        In cascade order. A later layer wins over an earlier one, whatever the selectors.
+      </p>
+    </div>
+    <ol class="layers">
+      {layers.map(([name, file, text], i) => (
+        <li style={`--i: ${i}`}>
+          <strong>{name}</strong>
+          <code>{file}</code>
+          <span class="muted">{text}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="where">
+    <h2 id="where">Where styles live</h2>
+    <div class="stack" style="--gap: var(--space-5);">
+      <dl class="defs">
+        {strategies.map(([term, text]) => (
+          <div>
+            <dt>{term}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>
+        All three read the same tokens, which is why the four islands follow the theme without
+        knowing it exists. To add a theme, add one block to <code>themes.css</code> and one name to
+        the picker:
+      </p>
+      <pre><code>{`[data-theme="scree"] {
+  --color-accent: light-dark(oklch(48% 0.12 60), oklch(82% 0.12 75));
+  --font-display: var(--font-serif);
+  --density: 0.9;
+  --radius-md: 0.75rem;
+}`}</code></pre>
+    </div>
+  </section>
+</Layout>
+
+<style>
+.intro {
+  padding-block: var(--space-7);
+}
+
+/* One theme, two schemes: side by side when the container has room. */
+.theme {
+  container-type: inline-size;
+  display: grid;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: clip;
+
+  & > div {
+    padding: var(--space-5);
+  }
+
+  & h3 {
+    font-size: var(--text-2xl);
+    text-transform: capitalize;
+  }
+
+  @container (inline-size > 36rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.swatch {
+  block-size: var(--space-7);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* Token names used as labels: no chip behind them. */
+li > code {
+  justify-self: start;
+  padding: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.specimen {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-3);
+  max-inline-size: none;
+}
+
+.display {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
+  line-height: 1.1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bar {
+  block-size: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+}
+
+.corner {
+  inline-size: var(--space-8);
+  aspect-ratio: 1;
+  border: 2px solid var(--color-text);
+  border-block-end-color: transparent;
+  border-inline-end-color: transparent;
+}
+
+/* Each layer sits one step further in than the one it overrides. */
+.layers {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+
+  & li {
+    display: grid;
+    gap: 0 var(--space-4);
+    max-inline-size: none;
+    margin-inline-start: calc(var(--i) * var(--space-3));
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-inline-start: var(--space-1) solid var(--color-accent);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+
+    @container (inline-size > 40rem) {
+      grid-template-columns: 7rem 12rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+}
+</style>

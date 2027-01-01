@@ -1,0 +1,61 @@
+{
+  "id": "INV-2097",
+  "customerId": "cus_12210",
+  "customer": "Harrow Street Bank",
+  "email": "billing@harrowstreet.com",
+  "plan": "Business",
+  "status": "open",
+  "amount": 6223.2,
+  "currency": "USD",
+  "issued": "2026-12-26",
+  "due": "2027-01-09",
+  "paidAt": null,
+  "method": "Wire transfer",
+  "lines": [
+    {
+      "description": "Business plan, 78 seats",
+      "qty": 78,
+      "unit": 32
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    },
+    {
+      "description": "Onboarding workshop",
+      "qty": 2,
+      "unit": 1200
+    }
+  ],
+  "subtotal": 5186,
+  "tax": 1037.2,
+  "taxRate": 0.2,
+  "total": 6223.2,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "207 Cedar Avenue, GB",
+  "owner": "Chloe Bertrand",
+  "seats": 78,
+  "timeline": [
+    {
+      "at": "2026-12-27T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-12-26T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@harrowstreet.com."
+    },
+    {
+      "at": "2026-12-26T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Chloe Bertrand."
+    }
+  ],
+  "payments": []
+}

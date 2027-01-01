@@ -1,0 +1,70 @@
+{
+  "id": "INV-2081",
+  "customerId": "cus_xy6",
+  "customer": "Quillon Legal",
+  "email": "billing@quillon.law",
+  "plan": "Business",
+  "status": "paid",
+  "amount": 1920,
+  "currency": "USD",
+  "issued": "2026-12-01",
+  "due": "2026-12-15",
+  "paidAt": "2026-12-04",
+  "method": "Visa ending 4242",
+  "lines": [
+    {
+      "description": "Business plan, 45 seats",
+      "qty": 45,
+      "unit": 32
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 40,
+      "unit": 4
+    }
+  ],
+  "subtotal": 1600,
+  "tax": 320,
+  "taxRate": 0.2,
+  "total": 1920,
+  "po": "PO-88881",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "178 Mill Lane, GB",
+  "owner": "Chloe Bertrand",
+  "seats": 45,
+  "timeline": [
+    {
+      "at": "2026-12-04T17:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Visa ending 4242, settled in full."
+    },
+    {
+      "at": "2026-12-02T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-12-01T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@quillon.law."
+    },
+    {
+      "at": "2026-12-01T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Chloe Bertrand."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-12-04T17:00Z",
+      "amount": 1920,
+      "method": "Visa ending 4242",
+      "status": "succeeded",
+      "ref": "pay_eit1"
+    }
+  ]
+}

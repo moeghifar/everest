@@ -1,0 +1,44 @@
+{
+  "id": "INV-2091",
+  "customerId": "cus_19917",
+  "customer": "Greywether Press",
+  "email": "billing@greywether.com",
+  "plan": "Team",
+  "status": "draft",
+  "amount": 3420,
+  "currency": "USD",
+  "issued": "2026-12-20",
+  "due": "2027-01-03",
+  "paidAt": null,
+  "method": "ACH transfer",
+  "lines": [
+    {
+      "description": "Team plan, 25 seats",
+      "qty": 25,
+      "unit": 18
+    },
+    {
+      "description": "Onboarding workshop",
+      "qty": 2,
+      "unit": 1200
+    }
+  ],
+  "subtotal": 2850,
+  "tax": 570,
+  "taxRate": 0.2,
+  "total": 3420,
+  "po": "PO-86062",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "91 Cedar Avenue, GB",
+  "owner": "Idris Okafor",
+  "seats": 25,
+  "timeline": [
+    {
+      "at": "2026-12-20T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Idris Okafor."
+    }
+  ],
+  "payments": []
+}

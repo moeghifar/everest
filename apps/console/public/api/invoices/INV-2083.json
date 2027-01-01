@@ -1,0 +1,65 @@
+{
+  "id": "INV-2083",
+  "customerId": "cus_vw4",
+  "customer": "Saltmarsh Studio",
+  "email": "billing@saltmarsh.studio",
+  "plan": "Business",
+  "status": "paid",
+  "amount": 2995.2,
+  "currency": "USD",
+  "issued": "2026-11-13",
+  "due": "2026-11-27",
+  "paidAt": "2026-11-13",
+  "method": "SEPA debit",
+  "lines": [
+    {
+      "description": "Business plan, 78 seats",
+      "qty": 78,
+      "unit": 32
+    }
+  ],
+  "subtotal": 2496,
+  "tax": 499.2,
+  "taxRate": 0.2,
+  "total": 2995.2,
+  "po": "PO-95404",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "79 Quay Side, NL",
+  "owner": "Maren Solvik",
+  "seats": 78,
+  "timeline": [
+    {
+      "at": "2026-11-13T16:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "SEPA debit, settled in full."
+    },
+    {
+      "at": "2026-11-14T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-13T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@saltmarsh.studio."
+    },
+    {
+      "at": "2026-11-13T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Maren Solvik."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-11-13T16:00Z",
+      "amount": 2995.2,
+      "method": "SEPA debit",
+      "status": "succeeded",
+      "ref": "pay_adu2"
+    }
+  ]
+}

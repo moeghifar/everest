@@ -1,0 +1,75 @@
+{
+  "id": "INV-2042",
+  "customerId": "cus_14412",
+  "customer": "Nordlys Travel",
+  "email": "billing@nordlys.no",
+  "plan": "Team",
+  "status": "paid",
+  "amount": 2263.2,
+  "currency": "USD",
+  "issued": "2026-09-13",
+  "due": "2026-09-27",
+  "paidAt": "2026-09-15",
+  "method": "ACH transfer",
+  "lines": [
+    {
+      "description": "Team plan, 22 seats",
+      "qty": 22,
+      "unit": 18
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    },
+    {
+      "description": "Onboarding workshop",
+      "qty": 1,
+      "unit": 1200
+    }
+  ],
+  "subtotal": 1886,
+  "tax": 377.2,
+  "taxRate": 0.2,
+  "total": 2263.2,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "113 Linden Way, NO",
+  "owner": "Maren Solvik",
+  "seats": 22,
+  "timeline": [
+    {
+      "at": "2026-09-15T15:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "ACH transfer, settled in full."
+    },
+    {
+      "at": "2026-09-14T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-09-13T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@nordlys.no."
+    },
+    {
+      "at": "2026-09-13T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Maren Solvik."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-09-15T15:00Z",
+      "amount": 2263.2,
+      "method": "ACH transfer",
+      "status": "succeeded",
+      "ref": "pay_561j"
+    }
+  ]
+}

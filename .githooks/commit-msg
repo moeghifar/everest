@@ -1,0 +1,4 @@
+#!/bin/sh
+# Commit message format and the no-AI-attribution rule (AGENTS.md). CI runs the same check on
+# every pull request commit, so skipping this hook only delays the failure.
+exec node "$(git rev-parse --show-toplevel)/scripts/check-commit.mjs" "$1"

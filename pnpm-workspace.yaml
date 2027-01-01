@@ -1,0 +1,34 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One version for everything used by more than one workspace.
+catalog:
+  vue: 3.6.0-rc.21
+  nanostores: ^1.5.5
+  "@nanostores/vue": ^1.1.0
+
+minimumReleaseAgeExclude:
+  - "@astrojs/internal-helpers@0.14.2"
+  - "@astrojs/react-renderer@0.1.7"
+  - "@astrojs/react@7.1.12"
+  - "@astrojs/runtime@0.1.8"
+  - "@astrojs/vite-plugin-astro@0.1.10"
+  - astro@7.5.7
+
+overrides:
+  # Vapor mode needs 3.6; @astrojs/vue still peers on ^3.5. Drop when 3.6 is stable.
+  vue: 3.6.0-rc.21
+  # Advisories under Astro's SVG optimiser. Drop when svgo updates.
+  css-what: ^8.1.0
+  domutils: ^4.1.2
+
+# Some dependencies ship agent skills. This repo has one rule book (AGENTS.md), so none are
+# installed. `pnpm permissions check` fails in CI when a new request is waiting.
+permissions:
+  "@solidjs/web":
+    skills: false
+  solid-js:
+    skills: false
+  vue-router:
+    skills: false

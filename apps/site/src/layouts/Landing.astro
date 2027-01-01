@@ -1,0 +1,117 @@
+---
+// The shell of the company landing page: its own header and footer, the same
+// stylesheet, head and theme picker as the docs layout.
+import "@repo/style/style.css";
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/company/Footer.astro";
+import Header from "../components/company/Header.astro";
+import { company } from "../data/company";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  legalName: company.legalName,
+  description: company.description,
+  url: company.url,
+  email: company.email,
+  telephone: company.phone,
+  foundingDate: String(company.founded),
+  address: company.contact.offices.map(({ city, address }) => ({
+    "@type": "PostalAddress",
+    addressLocality: city,
+    streetAddress: address[0],
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead {title} {description}>
+      <link rel="canonical" href={company.url}>
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content={company.name}>
+      <meta property="og:title" content={title}>
+      <meta property="og:description" content={description}>
+      <meta property="og:url" content={company.url}>
+      <meta name="twitter:card" content="summary">
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
+    </BaseHead>
+  </head>
+  <body>
+    <a class="skip visually-hidden" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style is:global>
+/* Landing-only rules that more than one section needs. Prefixed l- so they
+   cannot collide with the shared classes in packages/style. */
+html {
+  scroll-padding-block-start: calc(var(--space-7) + var(--space-6));
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  overflow-x: clip;
+}
+
+.skip:focus {
+  position: fixed;
+  inset: var(--space-3) auto auto var(--space-3);
+  z-index: 3;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.l-section {
+  padding-block: var(--space-9);
+  scroll-margin-block-start: calc(-1 * var(--space-6));
+}
+
+/* A band in the opposite scheme. Tokens hold light-dark() pairs, so flipping
+   color-scheme is all it takes; no second set of colours exists. */
+.l-invert {
+  color-scheme: dark;
+  background: var(--color-bg);
+  color: var(--color-text);
+
+  @media (prefers-color-scheme: dark) {
+    color-scheme: light;
+  }
+
+  [data-scheme="light"] & {
+    color-scheme: dark;
+  }
+
+  [data-scheme="dark"] & {
+    color-scheme: light;
+  }
+}
+
+.button {
+  min-block-size: 2.75rem;
+}
+
+.l-big {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-lg);
+}
+</style>

@@ -1,0 +1,49 @@
+{
+  "id": "INV-2095",
+  "customerId": "cus_14412",
+  "customer": "Nordlys Travel",
+  "email": "billing@nordlys.no",
+  "plan": "Team",
+  "status": "draft",
+  "amount": 914.4,
+  "currency": "USD",
+  "issued": "2026-12-11",
+  "due": "2026-12-25",
+  "paidAt": null,
+  "method": "Visa ending 4242",
+  "lines": [
+    {
+      "description": "Team plan, 22 seats",
+      "qty": 22,
+      "unit": 18
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 19,
+      "unit": 4
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    }
+  ],
+  "subtotal": 762,
+  "tax": 152.4,
+  "taxRate": 0.2,
+  "total": 914.4,
+  "po": "PO-63261",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "59 Quay Side, NO",
+  "owner": "Maren Solvik",
+  "seats": 22,
+  "timeline": [
+    {
+      "at": "2026-12-11T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Maren Solvik."
+    }
+  ],
+  "payments": []
+}

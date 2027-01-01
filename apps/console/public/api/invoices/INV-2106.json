@@ -1,0 +1,51 @@
+{
+  "id": "INV-2106",
+  "customerId": "cus_st1",
+  "customer": "Orrin & Vale",
+  "email": "billing@orrinvale.com",
+  "plan": "Enterprise",
+  "status": "open",
+  "amount": 16394.4,
+  "currency": "USD",
+  "issued": "2026-12-09",
+  "due": "2027-01-08",
+  "paidAt": null,
+  "method": "Wire transfer",
+  "lines": [
+    {
+      "description": "Enterprise plan, 253 seats",
+      "qty": 253,
+      "unit": 54
+    }
+  ],
+  "subtotal": 13662,
+  "tax": 2732.4,
+  "taxRate": 0.2,
+  "total": 16394.4,
+  "po": null,
+  "notes": "Net 30. Thank you for renewing with us.",
+  "address": "131 Mill Lane, GB",
+  "owner": "Idris Okafor",
+  "seats": 253,
+  "timeline": [
+    {
+      "at": "2026-12-10T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-12-09T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@orrinvale.com."
+    },
+    {
+      "at": "2026-12-09T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Enterprise subscription by Idris Okafor."
+    }
+  ],
+  "payments": []
+}

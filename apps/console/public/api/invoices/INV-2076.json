@@ -1,0 +1,76 @@
+{
+  "id": "INV-2076",
+  "customerId": "cus_13311",
+  "customer": "Coppice Energy",
+  "email": "billing@coppice.energy",
+  "plan": "Team",
+  "status": "overdue",
+  "amount": 499.2,
+  "currency": "USD",
+  "issued": "2026-11-30",
+  "due": "2026-12-14",
+  "paidAt": null,
+  "method": "Visa ending 4242",
+  "lines": [
+    {
+      "description": "Team plan, 7 seats",
+      "qty": 7,
+      "unit": 18
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    }
+  ],
+  "subtotal": 416,
+  "tax": 83.2,
+  "taxRate": 0.2,
+  "total": 499.2,
+  "po": "PO-33408",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "179 Linden Way, SE",
+  "owner": "Tomas Reyes",
+  "seats": 7,
+  "timeline": [
+    {
+      "at": "2026-12-17T10:00Z",
+      "kind": "reminder",
+      "title": "Reminder sent",
+      "detail": "First dunning email, retry scheduled in 3 days."
+    },
+    {
+      "at": "2026-12-14T10:00Z",
+      "kind": "failed",
+      "title": "Payment failed",
+      "detail": "Visa ending 4242 was declined: insufficient funds."
+    },
+    {
+      "at": "2026-12-01T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-30T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@coppice.energy."
+    },
+    {
+      "at": "2026-11-30T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-12-14T10:00Z",
+      "amount": 499.2,
+      "method": "Visa ending 4242",
+      "status": "failed",
+      "ref": "pay_dmv3"
+    }
+  ]
+}

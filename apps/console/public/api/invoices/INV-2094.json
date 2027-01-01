@@ -1,0 +1,39 @@
+{
+  "id": "INV-2094",
+  "customerId": "cus_16614",
+  "customer": "Oakhollow Foods",
+  "email": "billing@oakhollow.com",
+  "plan": "Team",
+  "status": "draft",
+  "amount": 378,
+  "currency": "USD",
+  "issued": "2026-12-12",
+  "due": "2026-12-26",
+  "paidAt": null,
+  "method": "ACH transfer",
+  "lines": [
+    {
+      "description": "Team plan, 21 seats",
+      "qty": 21,
+      "unit": 18
+    }
+  ],
+  "subtotal": 378,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 378,
+  "po": "PO-42553",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "204 Linden Way, US",
+  "owner": "Chloe Bertrand",
+  "seats": 21,
+  "timeline": [
+    {
+      "at": "2026-12-12T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Chloe Bertrand."
+    }
+  ],
+  "payments": []
+}

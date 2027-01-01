@@ -1,0 +1,70 @@
+{
+  "id": "INV-2064",
+  "customerId": "cus_1008",
+  "customer": "Pinecrest Schools",
+  "email": "billing@pinecrest.edu",
+  "plan": "Business",
+  "status": "paid",
+  "amount": 1506,
+  "currency": "USD",
+  "issued": "2026-10-11",
+  "due": "2026-10-25",
+  "paidAt": "2026-10-16",
+  "method": "Visa ending 4242",
+  "lines": [
+    {
+      "description": "Business plan, 38 seats",
+      "qty": 38,
+      "unit": 32
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    }
+  ],
+  "subtotal": 1506,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 1506,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "11 Harbour Road, CA",
+  "owner": "Maren Solvik",
+  "seats": 38,
+  "timeline": [
+    {
+      "at": "2026-10-16T17:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Visa ending 4242, settled in full."
+    },
+    {
+      "at": "2026-10-12T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-10-11T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@pinecrest.edu."
+    },
+    {
+      "at": "2026-10-11T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Maren Solvik."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-10-16T17:00Z",
+      "amount": 1506,
+      "method": "Visa ending 4242",
+      "status": "succeeded",
+      "ref": "pay_g5i4"
+    }
+  ]
+}

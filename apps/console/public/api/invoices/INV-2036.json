@@ -1,0 +1,65 @@
+{
+  "id": "INV-2036",
+  "customerId": "cus_1aa18",
+  "customer": "Moorland Veterinary",
+  "email": "billing@moorlandvets.co.uk",
+  "plan": "Team",
+  "status": "paid",
+  "amount": 324,
+  "currency": "USD",
+  "issued": "2026-09-15",
+  "due": "2026-09-29",
+  "paidAt": "2026-09-23",
+  "method": "Amex ending 1007",
+  "lines": [
+    {
+      "description": "Team plan, 15 seats",
+      "qty": 15,
+      "unit": 18
+    }
+  ],
+  "subtotal": 270,
+  "tax": 54,
+  "taxRate": 0.2,
+  "total": 324,
+  "po": null,
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "102 Harbour Road, GB",
+  "owner": "Chloe Bertrand",
+  "seats": 15,
+  "timeline": [
+    {
+      "at": "2026-09-23T11:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Amex ending 1007, settled in full."
+    },
+    {
+      "at": "2026-09-16T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-09-15T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@moorlandvets.co.uk."
+    },
+    {
+      "at": "2026-09-15T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Team subscription by Chloe Bertrand."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-09-23T11:00Z",
+      "amount": 324,
+      "method": "Amex ending 1007",
+      "status": "succeeded",
+      "ref": "pay_df24"
+    }
+  ]
+}

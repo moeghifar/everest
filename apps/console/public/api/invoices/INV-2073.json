@@ -1,0 +1,65 @@
+{
+  "id": "INV-2073",
+  "customerId": "cus_1bb19",
+  "customer": "Anvil Works",
+  "email": "billing@anvilworks.de",
+  "plan": "Starter",
+  "status": "paid",
+  "amount": 58.8,
+  "currency": "USD",
+  "issued": "2026-11-10",
+  "due": "2026-11-24",
+  "paidAt": "2026-11-11",
+  "method": "ACH transfer",
+  "lines": [
+    {
+      "description": "Starter plan, workspace",
+      "qty": 1,
+      "unit": 49
+    }
+  ],
+  "subtotal": 49,
+  "tax": 9.8,
+  "taxRate": 0.2,
+  "total": 58.8,
+  "po": "PO-41197",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "19 Linden Way, DE",
+  "owner": "Tomas Reyes",
+  "seats": 3,
+  "timeline": [
+    {
+      "at": "2026-11-11T16:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "ACH transfer, settled in full."
+    },
+    {
+      "at": "2026-11-11T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-11-10T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@anvilworks.de."
+    },
+    {
+      "at": "2026-11-10T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Starter subscription by Tomas Reyes."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-11-11T16:00Z",
+      "amount": 58.8,
+      "method": "ACH transfer",
+      "status": "succeeded",
+      "ref": "pay_iss2"
+    }
+  ]
+}

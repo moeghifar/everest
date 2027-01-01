@@ -1,0 +1,15 @@
+/* One entry point. Layer order is declared once, here, so the cascade is
+   decided by this line and never by import order or selector weight. */
+@layer reset, tokens, base, layout, components, utilities;
+
+/* Self-hosted variable fonts, so every app that imports the package gets them. */
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+
+@import "./reset.css";
+@import "./tokens.css";
+@import "./themes.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";
+@import "./utilities.css";

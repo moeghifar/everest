@@ -1,0 +1,75 @@
+{
+  "id": "INV-2034",
+  "customerId": "cus_1dd21",
+  "customer": "Pallas Biotech",
+  "email": "billing@pallasbio.com",
+  "plan": "Starter",
+  "status": "paid",
+  "amount": 493.2,
+  "currency": "USD",
+  "issued": "2026-09-13",
+  "due": "2026-09-27",
+  "paidAt": "2026-09-16",
+  "method": "Mastercard ending 5510",
+  "lines": [
+    {
+      "description": "Starter plan, workspace",
+      "qty": 1,
+      "unit": 49
+    },
+    {
+      "description": "Usage overage, API calls (per 10k)",
+      "qty": 18,
+      "unit": 4
+    },
+    {
+      "description": "Priority support add-on",
+      "qty": 1,
+      "unit": 290
+    }
+  ],
+  "subtotal": 411,
+  "tax": 82.2,
+  "taxRate": 0.2,
+  "total": 493.2,
+  "po": "PO-26025",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "15 Station Street, CH",
+  "owner": "Idris Okafor",
+  "seats": 1,
+  "timeline": [
+    {
+      "at": "2026-09-16T13:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Mastercard ending 5510, settled in full."
+    },
+    {
+      "at": "2026-09-14T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-09-13T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@pallasbio.com."
+    },
+    {
+      "at": "2026-09-13T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Starter subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-09-16T13:00Z",
+      "amount": 493.2,
+      "method": "Mastercard ending 5510",
+      "status": "succeeded",
+      "ref": "pay_dh6m"
+    }
+  ]
+}

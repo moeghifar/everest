@@ -1,0 +1,29 @@
+---
+import { company } from "../../data/company";
+import CountUp from "../solid/CountUp";
+
+const { numbers } = company;
+---
+
+<section class="l-section l-invert" aria-labelledby="numbers-title">
+  <div class="wrap grid">
+    <h2 id="numbers-title">{numbers.title}</h2>
+    <CountUp client:visible items={numbers.items} />
+  </div>
+</section>
+
+<style>
+.grid {
+  display: grid;
+  gap: var(--space-7);
+
+  @container (inline-size > 60rem) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+
+h2 {
+  font-size: calc(var(--text-4xl) * 0.7);
+  line-height: 1;
+}
+</style>

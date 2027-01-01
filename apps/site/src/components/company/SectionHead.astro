@@ -1,0 +1,40 @@
+---
+// The heading every section opens with: title on the left, a short lede on the right.
+interface Props {
+  id: string;
+  title: string;
+  lede?: string;
+}
+
+const { id, title, lede } = Astro.props;
+---
+
+<header>
+  <h2 {id}>{title}</h2>
+  {lede && <p>{lede}</p>}
+</header>
+
+<style>
+header {
+  display: grid;
+  gap: var(--space-5);
+  margin-block-end: var(--space-8);
+
+  @container (inline-size > 56rem) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-8);
+    align-items: end;
+  }
+}
+
+h2 {
+  font-size: calc(var(--text-4xl) * 0.7);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+p {
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+</style>

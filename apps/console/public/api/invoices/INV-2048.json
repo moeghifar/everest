@@ -1,0 +1,65 @@
+{
+  "id": "INV-2048",
+  "customerId": "cus_wx5",
+  "customer": "Tallis Freight",
+  "email": "billing@tallisfreight.com",
+  "plan": "Business",
+  "status": "paid",
+  "amount": 3424,
+  "currency": "USD",
+  "issued": "2026-09-22",
+  "due": "2026-10-06",
+  "paidAt": "2026-09-27",
+  "method": "Amex ending 1007",
+  "lines": [
+    {
+      "description": "Business plan, 107 seats",
+      "qty": 107,
+      "unit": 32
+    }
+  ],
+  "subtotal": 3424,
+  "tax": 0,
+  "taxRate": 0,
+  "total": 3424,
+  "po": "PO-48016",
+  "notes": "Net 14. Card on file is charged automatically on the due date.",
+  "address": "108 Quay Side, US",
+  "owner": "Idris Okafor",
+  "seats": 107,
+  "timeline": [
+    {
+      "at": "2026-09-27T08:00Z",
+      "kind": "paid",
+      "title": "Payment received",
+      "detail": "Amex ending 1007, settled in full."
+    },
+    {
+      "at": "2026-09-23T14:00Z",
+      "kind": "viewed",
+      "title": "Viewed by customer",
+      "detail": "Opened from the email link."
+    },
+    {
+      "at": "2026-09-22T09:30Z",
+      "kind": "sent",
+      "title": "Sent to customer",
+      "detail": "Emailed to billing@tallisfreight.com."
+    },
+    {
+      "at": "2026-09-22T09:00Z",
+      "kind": "created",
+      "title": "Invoice drafted",
+      "detail": "Generated from the Business subscription by Idris Okafor."
+    }
+  ],
+  "payments": [
+    {
+      "at": "2026-09-27T08:00Z",
+      "amount": 3424,
+      "method": "Amex ending 1007",
+      "status": "succeeded",
+      "ref": "pay_dh4a"
+    }
+  ]
+}

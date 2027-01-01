@@ -1,0 +1,108 @@
+---
+import { company } from "../../data/company";
+import Terrain from "./Terrain.astro";
+
+const { hero } = company;
+---
+
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="map">
+    <Terrain seed={7} width={1600} height={900} cols={60} levels={17} summit={[0.74, 0.4]} draw />
+  </div>
+  <div class="wrap content">
+    <h1 id="hero-title">
+      {hero.title.map((line) => <span>{line} </span>)}
+    </h1>
+    <div class="pitch">
+      <p class="lede">{hero.lede}</p>
+      <p class="actions">
+        <a class="button l-big" href={hero.primary.href}>{hero.primary.label}</a>
+        <a class="button quiet l-big" href={hero.secondary.href}>{hero.secondary.label}</a>
+      </p>
+    </div>
+    <dl class="legend">
+      {hero.sheet.map(([term, value]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* The map is the picture: full bleed, fading out under the text so it never fights it. */
+.map {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mask-image: linear-gradient(100deg, transparent 42%, var(--color-text) 88%);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-7) var(--space-6);
+}
+
+h1 {
+  font-size: var(--text-5xl);
+  line-height: 0.88;
+  text-wrap: wrap;
+
+  & span {
+    display: block;
+  }
+}
+
+.pitch {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: 38rem;
+}
+
+.lede {
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Set like the legend in the margin of a survey sheet. */
+.legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-text);
+
+  @container (inline-size > 48rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  & div {
+    padding-block: var(--space-3);
+    padding-inline-end: var(--space-4);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  & dt {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  & dd {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+}
+</style>
