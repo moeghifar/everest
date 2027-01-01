@@ -125,7 +125,7 @@ const strategies = [
     <div class="stack" style="--gap: var(--space-6);">
       <div class="stack">
         <h3>Colour</h3>
-        <ul class="grid" style="--min: 9rem; --gap: var(--space-3);">
+        <ul class="grid" style="--min: 12rem; --gap: var(--space-3);">
           {colors.map((name) => (
             <li class="stack" style="--gap: var(--space-1)">
               <span class="swatch" style={`background: var(--color-${name})`} />
@@ -321,6 +321,11 @@ li > code {
     border-inline-start: var(--space-1) solid var(--color-accent);
     border-radius: var(--radius-md);
     background: var(--color-surface);
+
+    /* A file list is the one label here that may wrap. */
+    & code {
+      white-space: normal;
+    }
 
     @container (inline-size > 40rem) {
       grid-template-columns: 7rem 12rem minmax(0, 1fr);

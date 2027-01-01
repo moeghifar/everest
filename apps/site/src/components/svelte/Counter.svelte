@@ -13,14 +13,16 @@ let { label, children }: { label: string; children?: Snippet } = $props();
     {$count} <span class="double">×2 = {$double}</span>
   </output>
   <div class="actions">
-    <button type="button" class="increment" onclick={increment}>Increment</button>
-    <button type="button" onclick={reset}>Reset</button>
+    <button type="button" class="button" onclick={increment}>Increment</button>
+    <button type="button" class="button quiet" onclick={reset}>Reset</button>
   </div>
 </section>
 
 <style>
 .counter {
   display: grid;
+  /* The caption takes the slack, so the count and the buttons sit at the bottom. */
+  grid-template-rows: auto 1fr;
   gap: var(--space-3);
   padding: var(--space-5);
   border: 1px solid var(--color-border);
@@ -47,33 +49,7 @@ let { label, children }: { label: string; children?: Snippet } = $props();
 }
 .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
-}
-.actions button {
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  transition: scale var(--duration-fast) var(--ease-out);
-}
-.actions .increment {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-accent-text);
-}
-.actions button:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: var(--space-1);
-}
-.actions button:active {
-  scale: 0.96;
-}
-@media (prefers-reduced-motion: reduce) {
-  .actions button {
-    transition: none;
-  }
 }
 </style>

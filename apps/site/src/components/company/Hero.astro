@@ -54,11 +54,15 @@ const { hero } = company;
 
 h1 {
   font-size: var(--text-5xl);
-  line-height: 0.88;
-  text-wrap: wrap;
+  line-height: 0.95;
 
-  & span {
-    display: block;
+  /* The set line breaks need room; on a phone the browser balances the lines. */
+  @container (inline-size > 40rem) {
+    text-wrap: wrap;
+
+    & span {
+      display: block;
+    }
   }
 }
 
@@ -76,6 +80,14 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+
+  /* Stacked on a phone, so both are the full width and not two ragged ones. */
+  @container (inline-size <= 30rem) {
+    & .button {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+  }
 }
 
 /* Set like the legend in the margin of a survey sheet. */

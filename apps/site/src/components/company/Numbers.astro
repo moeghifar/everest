@@ -6,14 +6,17 @@ const { numbers } = company;
 ---
 
 <section class="l-section l-invert" aria-labelledby="numbers-title">
-  <div class="wrap grid">
-    <h2 id="numbers-title">{numbers.title}</h2>
-    <CountUp client:visible items={numbers.items} />
+  <div class="wrap">
+    <div class="split">
+      <h2 id="numbers-title">{numbers.title}</h2>
+      <CountUp client:visible items={numbers.items} />
+    </div>
   </div>
 </section>
 
 <style>
-.grid {
+/* Inside .wrap, not on it: a container cannot query its own size. */
+.split {
   display: grid;
   gap: var(--space-7);
 

@@ -5,19 +5,21 @@ const { faq, cta } = company;
 ---
 
 <section id="faq" class="l-section faq" aria-labelledby="faq-title">
-  <div class="wrap grid">
-    <header>
-      <h2 id="faq-title">{faq.title}</h2>
-      <p>{faq.lede}</p>
-      <a href={cta.href}>Ask a surveyor</a>
-    </header>
-    <div class="list">
-      {faq.items.map(([question, answer], i) => (
-        <details name="faq" open={i === 0}>
-          <summary>{question}</summary>
-          <p>{answer}</p>
-        </details>
-      ))}
+  <div class="wrap">
+    <div class="split">
+      <header>
+        <h2 id="faq-title">{faq.title}</h2>
+        <p>{faq.lede}</p>
+        <a href={cta.href}>Ask a surveyor</a>
+      </header>
+      <div class="list">
+        {faq.items.map(([question, answer], i) => (
+          <details name="faq" open={i === 0}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </div>
 </section>
@@ -27,7 +29,8 @@ const { faq, cta } = company;
   padding-block-start: 0;
 }
 
-.grid {
+/* Inside .wrap, not on it: a container cannot query its own size. */
+.split {
   display: grid;
   gap: var(--space-6);
 

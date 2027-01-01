@@ -36,26 +36,26 @@ const directives = [
     </p>
   </div>
 
-  <section aria-labelledby="counters" class="stack" style="--gap: var(--space-5);">
+  <section aria-labelledby="counters" class="stack counters" style="--gap: var(--space-5);">
     <h2 id="counters" class="visually-hidden">The counters</h2>
     <div class="grid" style="--min: 17rem;">
-      <div class="stack" style="--gap: var(--space-2);">
+      <div class="slot">
         <p><span class="tag">client:load</span></p>
         <VueCounter client:load label="Vue 3.6 Vapor"
           >Hydrates as soon as the page loads.</VueCounter
         >
       </div>
-      <div class="stack" style="--gap: var(--space-2);">
+      <div class="slot">
         <p><span class="tag">client:idle</span></p>
         <ReactCounter client:idle label="React 19">Hydrates when the browser is idle.</ReactCounter>
       </div>
-      <div class="stack" style="--gap: var(--space-2);">
+      <div class="slot">
         <p><span class="tag">client:visible</span></p>
         <SolidCounter client:visible label="Solid 2"
           >Hydrates when it scrolls into view.</SolidCounter
         >
       </div>
-      <div class="stack" style="--gap: var(--space-2);">
+      <div class="slot">
         <p><span class="tag">client:media</span></p>
         <SvelteCounter client:media="(min-width: 40rem)" label="Svelte 5">
           Hydrates only at 40rem and wider. On a phone it stays server HTML and does not respond.
@@ -111,7 +111,14 @@ export const reset = () => $count.set(0);`}</code></pre>
   padding-block: var(--space-7);
 }
 
-section:not(.section) {
+.counters {
   padding-block-end: var(--space-7);
+}
+
+/* Tag above, island below. The island takes the rest of the row, so the four cards end level. */
+.slot {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-2);
 }
 </style>

@@ -50,9 +50,19 @@ ul {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4) var(--space-6);
-  justify-content: space-between;
   padding: 0;
   list-style: none;
+
+  /* Two even rows of three on a tablet, so no name is left alone on a line. */
+  @container (40rem < inline-size <= 68rem) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Spread edge to edge only when all six fit on one line. */
+  @container (inline-size > 68rem) {
+    justify-content: space-between;
+  }
 }
 
 li {

@@ -16,10 +16,10 @@ export default function Counter({ label, children }: { label: string; children?:
         {count} <span className={styles.double}>×2 = {double}</span>
       </output>
       <div className={styles.actions}>
-        <button type="button" className={styles.increment} onClick={increment}>
+        <button type="button" className="button" onClick={increment}>
           Increment
         </button>
-        <button type="button" onClick={reset}>
+        <button type="button" className="button quiet" onClick={reset}>
           Reset
         </button>
       </div>

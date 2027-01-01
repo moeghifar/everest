@@ -84,8 +84,13 @@ header {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  margin-inline-end: var(--space-4);
+  margin-inline-end: auto;
   color: var(--color-text);
+
+  @container (inline-size >= 40rem) {
+    margin-inline-end: var(--space-4);
+  }
+
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: var(--display-weight);
@@ -104,9 +109,18 @@ header {
 nav {
   margin-inline-end: auto;
 
+  /* Narrow: the wordmark and the picker share the first row, the links take the second. */
+  @container (inline-size < 40rem) {
+    order: 1;
+    flex-basis: 100%;
+  }
+
   & a {
+    display: block;
+    padding-block: var(--space-2);
     color: var(--color-text-muted);
     text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
 
     &:hover,
     &[aria-current] {

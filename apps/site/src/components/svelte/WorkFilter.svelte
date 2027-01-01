@@ -94,7 +94,7 @@ button {
   display: inline-flex;
   gap: var(--space-2);
   align-items: center;
-  min-block-size: 2.75rem;
+  min-block-size: var(--size-control-lg);
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);

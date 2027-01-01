@@ -7,36 +7,38 @@ const topics = [...contact.topics, ...pricing.plans.map((plan) => `The ${plan.na
 ---
 
 <section id="contact" class="l-section contact" aria-labelledby="contact-title">
-  <div class="wrap grid">
-    <div class="intro">
-      <h2 id="contact-title">{contact.title}</h2>
-      <p class="lede">{contact.lede}</p>
-      <ol>
-        {contact.next.map((step) => <li>{step}</li>)}
-      </ol>
-      <div class="offices">
-        {contact.offices.map(({ city, address, position }) => (
-          <address>
-            <strong>{city}</strong>
-            {address.map((line) => (
-              <span>{line}</span>
-            ))}
-            <span class="position">{position}</span>
-          </address>
-        ))}
+  <div class="wrap">
+    <div class="split">
+      <div class="intro">
+        <h2 id="contact-title">{contact.title}</h2>
+        <p class="lede">{contact.lede}</p>
+        <ol>
+          {contact.next.map((step) => <li>{step}</li>)}
+        </ol>
+        <div class="offices">
+          {contact.offices.map(({ city, address, position }) => (
+            <address>
+              <strong>{city}</strong>
+              {address.map((line) => (
+                <span>{line}</span>
+              ))}
+              <span class="position">{position}</span>
+            </address>
+          ))}
+        </div>
+        <p class="direct">
+          <a href={`mailto:${company.email}`}>{company.email}</a>
+          <a href={`tel:${company.phone.replaceAll(" ", "")}`}>{company.phone}</a>
+        </p>
       </div>
-      <p class="direct">
-        <a href={`mailto:${company.email}`}>{company.email}</a>
-        <a href={`tel:${company.phone.replaceAll(" ", "")}`}>{company.phone}</a>
-      </p>
-    </div>
-    <div class="panel">
-      <ContactForm
-        client:visible
-        email={company.email}
-        {topics}
-        plans={pricing.plans.map((plan) => plan.name)}
-      />
+      <div class="panel">
+        <ContactForm
+          client:visible
+          email={company.email}
+          {topics}
+          plans={pricing.plans.map((plan) => plan.name)}
+        />
+      </div>
     </div>
   </div>
 </section>
@@ -47,7 +49,8 @@ const topics = [...contact.topics, ...pricing.plans.map((plan) => `The ${plan.na
   background: var(--color-surface);
 }
 
-.grid {
+/* Inside .wrap, not on it: a container cannot query its own size. */
+.split {
   display: grid;
   gap: var(--space-7);
 

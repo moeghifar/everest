@@ -131,7 +131,7 @@ legend {
 .segmented label {
   display: flex;
   align-items: center;
-  min-block-size: 2.75rem;
+  min-block-size: var(--size-control-lg);
   padding-inline: var(--space-4);
   font-weight: 600;
 }
@@ -151,7 +151,7 @@ legend {
 
 .seats input {
   inline-size: 100%;
-  min-block-size: 2.75rem;
+  min-block-size: var(--size-control-lg);
   cursor: pointer;
 }
 
@@ -196,7 +196,6 @@ output {
   .plans {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
     gap: 0;
-    align-items: center;
   }
 
   .plans > li {
@@ -215,8 +214,17 @@ output {
     border-end-start-radius: 0;
   }
 
+  /* All three share one content box, so headings, prices and buttons line up;
+     the featured card only grows outwards, and its flag sits in the extra room. */
   .plans > .featured {
-    padding-block: var(--space-8);
+    position: relative;
+    margin-block: calc(-1 * var(--space-6));
+    padding-block: calc(var(--space-7) + var(--space-6));
+  }
+
+  .flag {
+    position: absolute;
+    inset-block-start: var(--space-5);
   }
 }
 

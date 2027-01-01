@@ -16,10 +16,10 @@ export default function Counter(props: ParentProps<{ label: string }>) {
         {count()} <span class={styles.double}>×2 = {double()}</span>
       </output>
       <div class={styles.actions}>
-        <button type="button" class={styles.increment} onClick={increment}>
+        <button type="button" class="button" onClick={increment}>
           Increment
         </button>
-        <button type="button" onClick={reset}>
+        <button type="button" class="button quiet" onClick={reset}>
           Reset
         </button>
       </div>
